@@ -1,0 +1,1217 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Sobat CPNS — Teman Belajar Harian Pejuang CPNS (Trial Gratis)</title>
+  <meta name="description" content="Sobat CPNS: teman belajar harian gratis untuk pejuang CPNS — tracker XP & streak, latihan soal harian, checklist persiapan, dan diary belajar. Versi lengkap: Tryout SKD CPNS 2026 – Pasti Bisa, 110 soal / 100 menit, Rp12.000." />
+  <meta name="theme-color" content="#16a34a" />
+  <style>
+    :root {
+      --green: #16a34a;
+      --green-dark: #15803d;
+      --green-deep: #166534;
+      --mint: #ecfdf5;
+      --mint-2: #f0fdf4;
+      --mint-border: #bbf7d0;
+      --card: #fffefb;
+      --ink: #1c2a21;
+      --muted: #5f7166;
+      --amber: #d97706;
+      --amber-soft: #fef3c7;
+      --red: #dc2626;
+      --red-soft: #fee2e2;
+      --shadow: 0 6px 20px rgba(22, 101, 52, 0.08);
+      --radius: 22px;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background: var(--mint-2);
+      color: var(--ink);
+      line-height: 1.55;
+      font-size: 15px;
+    }
+    .hidden { display: none !important; }
+    .container { max-width: 480px; margin: 0 auto; padding: 14px 14px 108px; }
+    h1, h2, h3 { margin: 0 0 8px; line-height: 1.3; }
+    h1 { font-size: 1.3rem; }
+    h2 { font-size: 1.08rem; }
+    h3 { font-size: 0.98rem; }
+    p { margin: 0 0 10px; }
+    .muted { color: var(--muted); }
+    .small { font-size: 13px; }
+
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(240, 253, 244, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--mint-border);
+      padding: 10px 14px;
+    }
+    .topbar-inner { max-width: 480px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand-logo {
+      width: 38px; height: 38px; border-radius: 14px;
+      background: linear-gradient(135deg, var(--green), #22c55e);
+      color: #fff; font-size: 20px; display: grid; place-items: center; flex-shrink: 0;
+      box-shadow: var(--shadow);
+    }
+    .brand-title { font-weight: 800; font-size: 15px; }
+    .brand-sub { font-size: 11.5px; color: var(--muted); }
+    .xp-pill {
+      background: var(--green); color: #fff; font-weight: 800; font-size: 13px;
+      padding: 6px 12px; border-radius: 999px; white-space: nowrap; box-shadow: var(--shadow);
+    }
+    .trial-badge {
+      background: var(--amber-soft); color: var(--amber); border: 1px solid #fcd34d;
+      font-weight: 800; letter-spacing: .4px; font-size: 11px;
+      padding: 3px 9px; border-radius: 999px; display: inline-flex; align-items: center;
+    }
+
+    .card {
+      background: var(--card); border: 1px solid var(--mint-border);
+      border-radius: var(--radius); box-shadow: var(--shadow);
+      padding: 18px; margin-bottom: 14px;
+    }
+    .card-mint { background: var(--mint); }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      border: 1px solid transparent; border-radius: 16px; padding: 12px 16px;
+      font-size: 14px; font-weight: 700; cursor: pointer; min-height: 46px;
+      transition: transform .08s ease, background .15s ease; text-decoration: none;
+    }
+    .btn:active { transform: scale(.98); }
+    .btn-primary { background: var(--green); color: #fff; }
+    .btn-primary:hover { background: var(--green-dark); }
+    .btn-soft { background: var(--mint); color: var(--green-deep); border-color: var(--mint-border); }
+    .btn-outline { background: #fff; color: var(--ink); border-color: var(--mint-border); }
+    .btn-block { width: 100%; }
+    .btn-sm { padding: 8px 12px; min-height: 38px; font-size: 13px; border-radius: 12px; }
+    .btn:disabled { opacity: .55; cursor: default; }
+
+    .chip-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+    .chip {
+      flex: 1 1 150px; background: #fff; border: 1px solid var(--mint-border);
+      border-radius: 16px; padding: 10px 12px; font-size: 12.5px;
+    }
+    .chip strong { display: block; font-size: 1.05rem; color: var(--green-deep); }
+
+    .buddy-row { display: flex; gap: 12px; align-items: flex-start; }
+    .buddy-avatar {
+      width: 64px; height: 64px; border-radius: 22px; background: var(--mint);
+      border: 1px solid var(--mint-border); display: grid; place-items: center;
+      font-size: 36px; flex-shrink: 0;
+    }
+    .bubble {
+      position: relative; background: #fff; border: 1px solid var(--mint-border);
+      border-radius: 18px; padding: 12px 14px; font-size: 14px; flex: 1;
+    }
+    .bubble:before {
+      content: ""; position: absolute; left: -7px; top: 22px; width: 12px; height: 12px;
+      background: #fff; border-left: 1px solid var(--mint-border); border-bottom: 1px solid var(--mint-border);
+      transform: rotate(45deg);
+    }
+    .picker-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 12px; }
+    .picker-item {
+      border: 2px solid var(--mint-border); background: #fff; border-radius: 18px;
+      padding: 10px 4px; text-align: center; cursor: pointer; font-size: 12px; font-weight: 700;
+    }
+    .picker-item .emoji { font-size: 28px; display: block; margin-bottom: 2px; }
+    .picker-item.active { border-color: var(--green); background: var(--mint); }
+
+    .progress-wrap { height: 12px; background: #dcfce7; border-radius: 999px; overflow: hidden; margin: 8px 0 6px; }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, #22c55e, var(--green)); border-radius: 999px; transition: width .3s ease; }
+    .stat-row { display: flex; gap: 8px; margin-top: 10px; }
+    .stat-box { flex: 1; background: var(--mint); border: 1px solid var(--mint-border); border-radius: 16px; padding: 10px; text-align: center; }
+    .stat-box strong { display: block; font-size: 1.15rem; color: var(--green-deep); }
+    .stat-box span { font-size: 11.5px; color: var(--muted); }
+
+    .badge-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .badge-item { border-radius: 16px; padding: 10px 6px; text-align: center; font-size: 11.5px; font-weight: 700; border: 1px solid var(--mint-border); background: #fff; }
+    .badge-item .emoji { font-size: 24px; display: block; margin-bottom: 3px; }
+    .badge-item.locked { opacity: .45; filter: grayscale(.7); }
+
+    .q-card { border: 1px solid var(--mint-border); border-radius: var(--radius); background: #fff; padding: 16px; margin-bottom: 14px; box-shadow: var(--shadow); }
+    .q-meta { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-bottom: 10px; }
+    .tag { font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 999px; background: var(--mint); color: var(--green-deep); border: 1px solid var(--mint-border); }
+    .tag-cat { background: #fef9c3; color: #854d0e; border-color: #fde68a; }
+    .q-text { font-size: 15px; font-weight: 500; white-space: pre-line; margin-bottom: 12px; }
+    .opt-btn {
+      width: 100%; text-align: left; display: flex; gap: 10px; align-items: flex-start;
+      padding: 11px 12px; border-radius: 14px; border: 1.5px solid var(--mint-border);
+      background: #fff; font-size: 14px; cursor: pointer; margin-bottom: 8px; line-height: 1.45;
+    }
+    .opt-btn .letter {
+      width: 26px; height: 26px; border-radius: 9px; background: var(--mint);
+      display: grid; place-items: center; font-weight: 800; font-size: 12.5px; flex-shrink: 0;
+    }
+    .opt-btn.correct { border-color: var(--green); background: var(--mint); }
+    .opt-btn.correct .letter { background: var(--green); color: #fff; }
+    .opt-btn.wrong { border-color: #fca5a5; background: #fef2f2; }
+    .opt-btn.wrong .letter { background: var(--red); color: #fff; }
+    .opt-btn:disabled { cursor: default; opacity: .92; }
+    .feedback { border-radius: 14px; padding: 11px 13px; font-size: 13.5px; margin-top: 4px; }
+    .feedback.ok { background: var(--mint); border: 1px solid var(--mint-border); }
+    .feedback.no { background: #fffbeb; border: 1px solid #fde68a; }
+
+    .seg-row { display: flex; gap: 8px; margin-bottom: 14px; }
+    .seg-btn { flex: 1; border: 1.5px solid var(--mint-border); background: #fff; border-radius: 14px; padding: 10px; font-weight: 700; font-size: 13.5px; cursor: pointer; }
+    .seg-btn.active { background: var(--green); border-color: var(--green); color: #fff; }
+
+    .check-item { display: flex; gap: 11px; align-items: flex-start; padding: 11px 12px; border: 1px solid var(--mint-border); border-radius: 16px; margin-bottom: 8px; background: #fff; cursor: pointer; }
+    .check-item input { width: 20px; height: 20px; margin-top: 1px; accent-color: var(--green); flex-shrink: 0; cursor: pointer; }
+    .check-item.done span { color: var(--muted); text-decoration: line-through; }
+
+    textarea {
+      width: 100%; min-height: 120px; border: 1.5px solid var(--mint-border); border-radius: 16px;
+      padding: 12px; font-size: 14.5px; font-family: inherit; resize: vertical; background: #fff; outline: none;
+    }
+    textarea:focus { border-color: var(--green); box-shadow: 0 0 0 3px rgba(22, 163, 74, .14); }
+    .diary-entry { border: 1px solid var(--mint-border); border-radius: 16px; padding: 12px 14px; margin-bottom: 10px; background: #fff; }
+    .diary-entry .date { font-size: 12px; font-weight: 800; color: var(--green-deep); margin-bottom: 4px; }
+
+    .paywall {
+      border: 2px solid var(--green); background: linear-gradient(180deg, #ffffff, var(--mint));
+      border-radius: var(--radius); padding: 18px; margin-bottom: 14px; box-shadow: var(--shadow);
+      position: relative;
+    }
+    .paywall .price { font-size: 1.7rem; font-weight: 800; color: var(--green-deep); }
+    .paywall ul { margin: 8px 0 12px; padding-left: 18px; font-size: 14px; }
+    .paywall .dismiss {
+      position: absolute; top: 10px; right: 12px; background: transparent; border: none;
+      font-size: 16px; cursor: pointer; color: var(--muted); padding: 4px;
+    }
+    .lock-card { border: 1.5px dashed var(--green); background: var(--mint); border-radius: var(--radius); padding: 16px; margin-bottom: 14px; }
+
+    .tabbar {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 50;
+      background: rgba(255, 255, 255, .97); backdrop-filter: blur(8px);
+      border-top: 1px solid var(--mint-border);
+      padding: 8px 8px calc(8px + env(safe-area-inset-bottom));
+    }
+    .tabbar-inner { max-width: 480px; margin: 0 auto; display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
+    .tab-btn { background: transparent; border: none; border-radius: 14px; padding: 7px 2px; font-size: 11px; font-weight: 700; color: var(--muted); cursor: pointer; }
+    .tab-btn .emoji { display: block; font-size: 20px; margin-bottom: 1px; }
+    .tab-btn.active { background: var(--mint); color: var(--green-deep); }
+
+    .toast {
+      position: fixed; left: 50%; transform: translateX(-50%); bottom: 96px; z-index: 80;
+      background: var(--green-deep); color: #fff; font-size: 13.5px; font-weight: 700;
+      padding: 10px 16px; border-radius: 999px; box-shadow: var(--shadow); max-width: 92vw; text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-logo">🌱</div>
+        <div>
+          <div class="brand-title">Sobat CPNS</div>
+          <div class="brand-sub">Teman belajar harianmu • oleh Pasti Bisa</div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;">
+        <span class="xp-pill" id="topXp">⭐ 0 XP</span>
+        <span class="trial-badge">VERSI TRIAL</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ============ VIEW: BERANDA ============ -->
+    <section id="viewHome">
+      <div class="card card-mint">
+        <h1 id="greetingText">Selamat pagi, pejuang CPNS!</h1>
+        <p class="muted" id="todayText" style="margin-bottom:0;"></p>
+        <div class="chip-row">
+          <div class="chip"><strong id="chipReg">– hari</strong>menuju penutupan pendaftaran CPNS (21 Des 2026)</div>
+          <div class="chip"><strong id="chipSkd">– hari</strong>menuju SKD dimulai (2 Feb 2027)</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="buddy-row">
+          <div class="buddy-avatar" id="buddyAvatar">🦉</div>
+          <div class="bubble">
+            <div class="small" style="font-weight:800;color:var(--green-deep);" id="buddyNameLine">Bisa bilang:</div>
+            <div id="buddyMessage">Halo! Senang ketemu kamu. Yuk mulai dari satu langkah kecil hari ini.</div>
+          </div>
+        </div>
+        <div class="small muted" style="margin-top:14px;font-weight:700;">Pilih teman belajarmu:</div>
+        <div class="picker-grid" id="buddyPicker"></div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;">
+          <h2 style="margin:0;" id="levelTitle">Level 1 - Pemula</h2>
+          <span class="small muted" id="levelNextText"></span>
+        </div>
+        <div class="progress-wrap"><div class="progress-fill" id="levelBar" style="width:0%;"></div></div>
+        <div class="stat-row">
+          <div class="stat-box"><strong id="statStreak">0</strong><span>🔥 hari beruntun</span></div>
+          <div class="stat-box"><strong id="statXp">0</strong><span>⭐ total XP</span></div>
+          <div class="stat-box"><strong id="statReview">0</strong><span>🔁 soal di antrean ulang</span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Lencana Kamu 🏅</h2>
+        <div class="badge-grid" id="badgeGrid"></div>
+      </div>
+
+      <div class="card">
+        <h2>Latihan Hari Ini</h2>
+        <p class="small muted" id="todayProgressText">Belum mulai — 10 soal ringan menunggumu.</p>
+        <button type="button" class="btn btn-primary btn-block" id="btnGoPractice">Mulai Latihan Harian ✏️</button>
+        <button type="button" class="btn btn-soft btn-block hidden" id="btnGoReview" style="margin-top:8px;">Ulang Soal yang Pernah Salah 🔁</button>
+      </div>
+
+      <div id="homePaywallSlot"></div>
+    </section>
+
+    <!-- ============ VIEW: LATIHAN ============ -->
+    <section id="viewPractice" class="hidden">
+      <div class="card card-mint">
+        <h1>Latihan Harian ✏️</h1>
+        <p class="small muted" style="margin:0;" id="practiceIntro">10 soal untuk hari ini, santai aja — yang penting jalan terus. Jawaban benar +5 XP, berani mencoba +2 XP.</p>
+      </div>
+      <div class="seg-row">
+        <button type="button" class="seg-btn active" id="segDaily">Latihan Hari Ini</button>
+        <button type="button" class="seg-btn" id="segReview">Ulang Soal 🔁 <span id="reviewCountLabel">(0)</span></button>
+      </div>
+      <div id="dailyWrap"></div>
+      <div id="dailyDoneSlot"></div>
+      <div id="reviewWrap" class="hidden"></div>
+    </section>
+
+    <!-- ============ VIEW: CHECKLIST ============ -->
+    <section id="viewChecklist" class="hidden">
+      <div class="card card-mint">
+        <h1>Checklist Persiapan ✅</h1>
+        <p class="small muted" style="margin:0;">Centang satu-satu, nggak usah buru-buru. Setiap centang pertama kali = +5 XP.</p>
+        <div class="progress-wrap"><div class="progress-fill" id="checkBar" style="width:0%;"></div></div>
+        <div class="small muted" id="checkProgressText"></div>
+      </div>
+      <div id="checklistWrap"></div>
+    </section>
+
+    <!-- ============ VIEW: DIARY ============ -->
+    <section id="viewDiary" class="hidden">
+      <div class="card card-mint">
+        <h1>Diary Belajar 📔</h1>
+        <p class="small muted" style="margin:0;">Tulis apa aja tentang belajarmu hari ini. Teman belajarmu bakal membalas dengan saran yang dibuat dari datamu sendiri. Simpan diary = +8 XP (sekali sehari).</p>
+      </div>
+      <div class="card">
+        <h2>Diary Hari Ini</h2>
+        <textarea id="diaryInput" placeholder="Contoh: Hari ini capek banget, tapi sempat ngerjain 5 soal TIU..."></textarea>
+        <button type="button" class="btn btn-primary btn-block" id="btnSaveDiary" style="margin-top:10px;">Simpan Diary Hari Ini</button>
+        <div id="diaryReplySlot" style="margin-top:14px;"></div>
+      </div>
+      <div class="card">
+        <h2>Diary Sebelumnya</h2>
+        <div id="diaryHistory"></div>
+      </div>
+    </section>
+
+    <!-- ============ VIEW: LENGKAP ============ -->
+    <section id="viewFull" class="hidden">
+      <div id="fullPaywallSlot"></div>
+      <div class="lock-card">
+        <h3>🔒 Yang terbuka di Versi Lengkap</h3>
+        <p class="small" style="margin:0;">Tryout penuh <strong>110 soal / 100 menit</strong> format CAT • bank soal lengkap • <strong>diagnosis kategori terlemah + urutan pengerjaan personal</strong> • bacaan <strong>Tips &amp; Trik Lolos SKD</strong> (metode PNS yang sudah lolos) • <strong>Tryout Bareng tiap Minggu</strong> bareng pejuang lain.</p>
+      </div>
+      <div class="card">
+        <h3>Cara membukanya — jujur, tanpa ribet</h3>
+        <p class="small" style="margin:0;">Beli <strong>Tryout SKD CPNS 2026 – Pasti Bisa</strong> di Lynk.id (Rp12.000, sekali bayar). Setelah pembayaran terkonfirmasi, kamu menerima akses penuh ke aplikasi Pasti Bisa yang lengkap. Sobat CPNS ini tetap gratis selamanya sebagai teman harianmu — yang berbayar adalah ruang ujiannya. 😊</p>
+      </div>
+    </section>
+  </main>
+
+  <nav class="tabbar">
+    <div class="tabbar-inner">
+      <button type="button" class="tab-btn active" data-view="viewHome"><span class="emoji">🏠</span>Beranda</button>
+      <button type="button" class="tab-btn" data-view="viewPractice"><span class="emoji">✏️</span>Latihan</button>
+      <button type="button" class="tab-btn" data-view="viewChecklist"><span class="emoji">✅</span>Checklist</button>
+      <button type="button" class="tab-btn" data-view="viewDiary"><span class="emoji">📔</span>Diary</button>
+      <button type="button" class="tab-btn" data-view="viewFull"><span class="emoji">⭐</span>Lengkap</button>
+    </div>
+  </nav>
+
+  <div id="toastSlot"></div>
+
+  <script>
+    "use strict";
+
+    // =========================================================================
+    // SOBAT CPNS — teman belajar harian (versi trial)
+    // Bank soal: 15 soal yang sama dengan teaser gratis Pasti Bisa (verbatim).
+    // =========================================================================
+    const QUESTIONS = [
+  {
+    "id": "TWK-01",
+    "subtes": "TWK",
+    "topik": "Pancasila",
+    "soal": "Rumusan dan susunan Pancasila yang benar dan sah tercantum dalam…",
+    "opsi": {
+      "A": "Pidato Moh. Yamin tanggal 29 Mei 1945",
+      "B": "Piagam Jakarta",
+      "C": "Pidato Bung Karno tanggal 1 Juni 1945",
+      "D": "Pembukaan UUD 1945",
+      "E": "Mukadimah Konstitusi Sementara RIS"
+    },
+    "kunci": "D",
+    "pembahasan": "Rumusan dan susunan Pancasila yang benar dan sah tercantum dalam Pembukaan UUD 1945 yang telah disahkan oleh PPKI pada tanggal 18 Agustus 1945 (dipertegas melalui Inpres No. 12/1968)."
+  },
+  {
+    "id": "TWK-08",
+    "subtes": "TWK",
+    "topik": "Sejarah Indonesia",
+    "soal": "Pada saat kekosongan kekuasaan akibat adanya perbedaan pendapat mengenai Proklamasi antara golongan tua dan golongan muda, Ir. Sukarno dan Moh. Hatta diamankan para pemuda di …",
+    "opsi": {
+      "A": "Lubang buaya",
+      "B": "Rumah Suparman",
+      "C": "Kalijati",
+      "D": "Surabaya",
+      "E": "Rengas Dengklok"
+    },
+    "kunci": "E",
+    "pembahasan": "Ir. Sukarno dan Moh. Hatta diamankan oleh golongan muda ke Rengasdengklok pada 16 Agustus 1945 agar tidak terpengaruh pihak Jepang."
+  },
+  {
+    "id": "TWK-16",
+    "subtes": "TWK",
+    "topik": "UUD 1945",
+    "soal": "Undang-Undang Dasar 1945 pasal 27 ayat 1 berisi tentang…",
+    "opsi": {
+      "A": "Dewan Perwakilan Rakyat berhak untuk menetapkan Anggaran Pendapatan dan Belanja Negara",
+      "B": "Hak asasi persamaan hukum sebagai hak mendapat pengayoman dan perlakuan dalam keadilan hukum dan pemerintahan",
+      "C": "Hak asasi kesejahteraan dan kemakmuran bagi seluruh rakyat Indonesia",
+      "D": "Majelis Permusyawaratan Rakyat memiliki wewenang untuk menetapkan Undang-Undang Dasar",
+      "E": "Kemerdekaan berserikat dan berkumpul, mengeluarkan pikiran dengan lisan dan tulisan, dan sebagainya ditetapkan dengan undang-undang"
+    },
+    "kunci": "B",
+    "pembahasan": "Pasal 27 ayat (1) UUD 1945 menjamin persamaan kedudukan warga negara di dalam hukum dan pemerintahan."
+  },
+  {
+    "id": "TWK-25",
+    "subtes": "TWK",
+    "topik": "Bhinneka Tunggal Ika",
+    "soal": "Semboyan Bhineka Tunggal Ika yang menjadi semboyan nasional bangsa Indonesia, diambil dari Kitab …",
+    "opsi": {
+      "A": "Kitab Negarakertagama",
+      "B": "Kitab Smaradahana",
+      "C": "Kitab Sutasoma",
+      "D": "Kitab Arjuna Wiwaha",
+      "E": "Jangka Jayabaya"
+    },
+    "kunci": "C",
+    "pembahasan": "Semboyan Bhinneka Tunggal Ika diambil dari Kitab Sutasoma karya Mpu Tantular pada masa Kerajaan Majapahit."
+  },
+  {
+    "id": "TWK-28",
+    "subtes": "TWK",
+    "topik": "Otonomi Daerah",
+    "soal": "Desentralisasi yang bertujuan agar daerah dapat lebih menggali sumber dana dari daerah tersebut dinamakan …",
+    "opsi": {
+      "A": "Desentralisasi fiskal",
+      "B": "Desentralisasi politik",
+      "C": "Desentralisasi administrasi",
+      "D": "Desentralisasi ekonomi",
+      "E": "Desentralisasi pasar"
+    },
+    "kunci": "A",
+    "pembahasan": "Desentralisasi fiskal adalah pelimpahan wewenang kepada daerah untuk menggali sumber pendapatan dan mengelola belanja daerahnya."
+  },
+  {
+    "id": "TIU-01",
+    "subtes": "TIU",
+    "topik": "Verbal - Sinonim",
+    "soal": "Pilihlah kata yang paling dekat maknanya (sinonim) dengan kata berikut:\n\nPRIMORDIAL =",
+    "opsi": {
+      "A": "TERBELAKANG",
+      "B": "HEDONIS",
+      "C": "JEMAWA",
+      "D": "CANGGIH",
+      "E": "PALING DASAR"
+    },
+    "kunci": "E",
+    "pembahasan": "Menurut KBBI, primordial berarti termasuk dalam bentuk atau tingkatan yang paling awal/paling dasar. Jadi sinonim PRIMORDIAL adalah PALING DASAR."
+  },
+  {
+    "id": "TIU-06",
+    "subtes": "TIU",
+    "topik": "Verbal - Antonim",
+    "soal": "Pilihlah lawan kata (antonim) dari kata berikut:\n\nPAILIT ><",
+    "opsi": {
+      "A": "BERHENTI",
+      "B": "KOLAPS",
+      "C": "DEFLASI",
+      "D": "INFLASI",
+      "E": "MAJU"
+    },
+    "kunci": "E",
+    "pembahasan": "Pailit berarti jatuh miskin atau bangkrut. Lawan kata (antonim) yang tepat adalah MAJU."
+  },
+  {
+    "id": "TIU-11",
+    "subtes": "TIU",
+    "topik": "Verbal - Analogi",
+    "soal": "Pilihlah pasangan kata yang memiliki hubungan sepadan:\n\nGEMPA : RICHTER = ... : ...",
+    "opsi": {
+      "A": "Banjir : Air",
+      "B": "Obat : Dosis",
+      "C": "Jarak : Dinamo",
+      "D": "Suhu : Fahrenheit",
+      "E": "Ombak : Knot"
+    },
+    "kunci": "D",
+    "pembahasan": "Gempa diukur dengan skala/satuan Richter, sedangkan suhu diukur dengan skala/satuan Fahrenheit."
+  },
+  {
+    "id": "TIU-16",
+    "subtes": "TIU",
+    "topik": "Numerik - Deret Bilangan",
+    "soal": "Tentukan bilangan lanjutan yang tepat:\n\n16, 480, 36, 240, 56, 120, ..., ..., ..., ...",
+    "opsi": {
+      "A": "74, 50, 102, 20",
+      "B": "68, 64, 90, 32",
+      "C": "72, 46, 86, 34",
+      "D": "76, 60, 96, 30",
+      "E": "80, 46, 102, 28"
+    },
+    "kunci": "D",
+    "pembahasan": "Dua pola selang-seling:\n• Suku ganjil bertambah +20: 16 → 36 → 56 → 76 → 96\n• Suku genap dibagi 2 (:2): 480 → 240 → 120 → 60 → 30"
+  },
+  {
+    "id": "TIU-26",
+    "subtes": "TIU",
+    "topik": "Numerik - Aritmetika Sosial",
+    "soal": "Suhu di dalam kulkas sebelum dihidupkan 25°C. Setelah dihidupkan selama 4 jam suhunya menjadi -9°C. Perbedaan suhu di dalam kulkas sebelum dan sesudah dihidupkan adalah ….",
+    "opsi": {
+      "A": "-34°C",
+      "B": "-16°C",
+      "C": "16°C",
+      "D": "34°C",
+      "E": "45°C"
+    },
+    "kunci": "D",
+    "pembahasan": "Perbedaan (selisih mutlak) suhu: 25°C − (−9°C) = 25 + 9 = 34°C."
+  },
+  {
+    "id": "TKP-02",
+    "subtes": "TKP",
+    "topik": "Inisiatif & Kreativitas",
+    "soal": "Anda adalah seorang karyawan dari sebuah perusahaan ritel. Anda memahami bahwa perusahaan Anda memiliki potensi untuk ikut serta dalam perdagangan Internasional. Apa sikap Anda terhadap kondisi tersebut? (SOAL HOTS)",
+    "opsi": {
+      "A": "Mengusulkan pada pimpinan mengenai potensi tersebut agar dapat mengoptimalkan perdagangan.",
+      "B": "Tidak memberikan usulan pada atasan karena bukan wewenang saya.",
+      "C": "Saya tanyakan terlebih dahulu kepada rekan-rekan mengenai hal tersebut.",
+      "D": "Saya masih merasa kurang yakin terhadap potensi perusahaan.",
+      "E": "Membiarkan saja, sampai ada rekan lain yang mengusulkan."
+    },
+    "skorTkp": {
+      "A": 5,
+      "C": 4,
+      "D": 3,
+      "B": 2,
+      "E": 1
+    },
+    "pembahasan": "Opsi A (5) menunjukkan inisiatif strategis demi kemajuan organisasi. Distribusi skor: A=5, C=4, D=3, B=2, E=1."
+  },
+  {
+    "id": "TKP-11",
+    "subtes": "TKP",
+    "topik": "Integritas & Kerahasiaan",
+    "soal": "Respons saya ketika ditugaskan oleh pimpinan untuk menjadi notulen dalam rapat Badan Pertimbangan Jabatan dan Kepangkatan adalah…",
+    "opsi": {
+      "A": "Tidak akan membocorkan hasil keputusan karena bukan wewenang saya",
+      "B": "Memberitahukan kepada anggota keluarga mengenai hasil keputusan rapat",
+      "C": "Menghindari rekan yang membujuk untuk mengetahui hasil rapat",
+      "D": "Saya akan menceritakan pada semua rekan saya hasil keputusan rapat jika mendapatkan imbalan",
+      "E": "Memberitahu sahabat saya di kantor tentang hasil rapat"
+    },
+    "skorTkp": {
+      "A": 5,
+      "C": 4,
+      "B": 3,
+      "E": 2,
+      "D": 1
+    },
+    "pembahasan": "Opsi A (5) menjaga penuh kerahasiaan informasi jabatan sesuai kewenangan. Distribusi skor: A=5, C=4, B=3, E=2, D=1."
+  },
+  {
+    "id": "TKP-17",
+    "subtes": "TKP",
+    "topik": "Komunikasi Efektif",
+    "soal": "Ketika saya menjelaskan sesuatu hal kepada orang lain, hal yang terjadi adalah … (SOAL HOTS)",
+    "opsi": {
+      "A": "Orang memahami penjelasan saya dengan baik",
+      "B": "Orang menjadi antusias dengan penjelasan saya",
+      "C": "Kebanyakan orang meminta agar penjelasan tersebut diulang",
+      "D": "Sebagian orang masih meminta penjelasan kepada saya",
+      "E": "Tidak ada yang memberikan tanggapan atas penjelasan saya"
+    },
+    "skorTkp": {
+      "B": 5,
+      "A": 4,
+      "D": 3,
+      "C": 2,
+      "E": 1
+    },
+    "pembahasan": "Opsi B (5) menunjukkan penjelasan tidak hanya dipahami, melainkan juga memicu antusiasme audiens. Distribusi skor: B=5, A=4, D=3, C=2, E=1."
+  },
+  {
+    "id": "TKP-27",
+    "subtes": "TKP",
+    "topik": "Resolusi Konflik Kerja",
+    "soal": "Ketika saya dan rekan sekerja saya mengalami kesalahpahaman, yang saya lakukan adalah …",
+    "opsi": {
+      "A": "Bingung harus bagaimana sehingga saya tidak bisa tenang",
+      "B": "Menolak berbicara dengannya sebelum saya mengetahui solusinya",
+      "C": "Tidak berkomunikasi dengannya sampai dia menyadarinya",
+      "D": "Berusaha mencari tahu permasalahan yang sebenarnya",
+      "E": "Tetap tenang dan yakin dapat menyelesaikannya"
+    },
+    "skorTkp": {
+      "D": 5,
+      "E": 4,
+      "B": 3,
+      "A": 2,
+      "C": 1
+    },
+    "pembahasan": "Opsi D (5) aktif mengklarifikasi akar masalah agar kesalahpahaman cepat selesai. Distribusi skor: D=5, E=4, B=3, A=2, C=1."
+  },
+  {
+    "id": "TKP-35",
+    "subtes": "TKP",
+    "topik": "Integritas & Kejujuran",
+    "soal": "Suatu hari, Anda sekeluarga bepergian dengan kendaraan dinas tanpa sepengetahuan Kepala Dinas. Secara tidak sengaja Anda menabrakkan kendaraan tersebut hingga rusak. Tindakan Anda kemudian adalah … (SOAL HOTS)",
+    "opsi": {
+      "A": "Diam-diam menyimpan kendaraan tersebut agar tidak ketahuan",
+      "B": "Membawa kendaraan tersebut ke bengkel diam-diam dan memperbaiknya dengan biaya pribadi",
+      "C": "Melaporkan kejadian tersebut kepada pimpinan dan siap menerima hukuman/petunjuk dari pimpinan",
+      "D": "Membawa kendaraan tersebut ke bengkel, melaporkan kejadian tersebut pada pimpinan dan menyerahkan segala keputusan pada pimpinan",
+      "E": "Mencari kambing hitam agar tidak disalahkan"
+    },
+    "skorTkp": {
+      "D": 5,
+      "C": 4,
+      "B": 3,
+      "A": 2,
+      "E": 1
+    },
+    "pembahasan": "Opsi D (5) menggabungkan tanggung jawab perbaikan dengan keterbukaan melapor kepada pimpinan. Distribusi skor: D=5, C=4, B=3, A=2, E=1."
+  }
+];
+
+    const STORE_KEY = "sobatCpns.v1";
+    const PAID_URL = "https://lynk.id/dedynusagrafika/g68ezkx72w8l?utm_source=companion&utm_medium=webapp&utm_campaign=companion_trial";
+    const REG_CLOSE = "2026-12-21";
+    const SKD_START = "2027-02-02";
+
+    const LEVELS = [
+      { level: 1, name: "Pemula", xp: 0 },
+      { level: 2, name: "Pejuang", xp: 100 },
+      { level: 3, name: "Konsisten", xp: 250 },
+      { level: 4, name: "Fokus", xp: 500 },
+      { level: 5, name: "Siap Tempur", xp: 900 }
+    ];
+
+    const COMPANIONS = {
+      bisa: { emoji: "🦉", name: "Bisa" },
+      kiko: { emoji: "🐱", name: "Kiko" },
+      lulu: { emoji: "🐰", name: "Lulu" },
+      bimo: { emoji: "🐻", name: "Bimo" }
+    };
+
+    const CHECKLIST = [
+      { group: "📁 Berkas — siapin dari sekarang", items: [
+        { id: "berkas-ktp", label: "KTP elektronik (e-KTP) masih berlaku" },
+        { id: "berkas-kk", label: "Kartu Keluarga (KK) terbaru" },
+        { id: "berkas-ijazah", label: "Ijazah terakhir (scan jelas)" },
+        { id: "berkas-transkrip", label: "Transkrip nilai (scan jelas)" },
+        { id: "berkas-foto", label: "Pas foto terbaru latar merah" },
+        { id: "berkas-sscasn", label: "Akun SSCASN sudah dibuat & bisa login" },
+        { id: "berkas-meterai", label: "E-meterai siap (beli dari distributor resmi)" },
+        { id: "berkas-lamaran", label: "Surat lamaran sesuai format instansi" },
+        { id: "berkas-pendukung", label: "Dokumen pendukung sesuai syarat formasi pilihan" }
+      ]},
+      { group: "📚 Belajar — bangun kebiasaannya", items: [
+        { id: "belajar-teaser", label: "Sudah coba teaser gratis 15 soal" },
+        { id: "belajar-tryout-penuh", label: "Sudah tryout penuh 110 soal (Versi Lengkap)" },
+        { id: "belajar-terlemah", label: "Tahu kategori terlemahku (TWK / TIU / TKP)" },
+        { id: "belajar-jadwal", label: "Punya jadwal belajar mingguan yang realistis" },
+        { id: "belajar-bareng", label: "Ikut Tryout Bareng hari Minggu" }
+      ]}
+    ];
+
+    const BADGES = [
+      { id: "langkah-pertama", emoji: "👣", name: "Langkah Pertama", desc: "Latihan soal pertama selesai" },
+      { id: "streak-3", emoji: "🔥", name: "3 Hari Beruntun", desc: "Aktif 3 hari berturut-turut" },
+      { id: "streak-7", emoji: "⚡", name: "7 Hari Beruntun", desc: "Aktif 7 hari berturut-turut" },
+      { id: "checklist-tuntas", emoji: "✅", name: "Checklist Tuntas", desc: "Semua checklist persiapan selesai" },
+      { id: "rajin-ngulang", emoji: "🔁", name: "Rajin Ngulang", desc: "Berhasil mengulang 5 soal sampai benar" },
+      { id: "penulis-setia", emoji: "📔", name: "Penulis Setia", desc: "Menulis 3 diary belajar" }
+    ];
+
+    const MOTIVATIONS = [
+      "Satu soal hari ini lebih baik daripada rencana sempurna yang nggak jalan. Yuk, mulai aja dulu. 💪",
+      "Konsisten kecil-kecilan itu mengalahkan semangat besar yang cuma sehari. Kamu sudah di jalur yang benar.",
+      "Ingat: yang lolos bukan yang paling pintar, tapi yang paling siap. Dan kesiapan dibangun hari demi hari, kayak yang kamu lakukan sekarang.",
+      "Nggak perlu belajar maraton. 15 menit fokus hari ini sudah termasuk kemajuan. Aku temani. 🌱",
+      "Setiap soal yang kamu ulang sampai benar itu satu anak tangga. Pelan-pelan, tangganya naik juga."
+    ];
+
+    // ------------------------- pure logic (testable) -------------------------
+    function pad2(n) { return String(n).padStart(2, "0"); }
+    function dateStr(d) {
+      d = d || new Date();
+      return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate());
+    }
+    function shiftDateStr(ds, deltaDays) {
+      const parts = ds.split("-").map(Number);
+      const d = new Date(parts[0], parts[1] - 1, parts[2] + deltaDays);
+      return dateStr(d);
+    }
+    function daysUntil(targetDs, fromDs) {
+      const a = targetDs.split("-").map(Number);
+      const b = (fromDs || dateStr()).split("-").map(Number);
+      const ta = new Date(a[0], a[1] - 1, a[2]).getTime();
+      const tb = new Date(b[0], b[1] - 1, b[2]).getTime();
+      return Math.round((ta - tb) / 86400000);
+    }
+    function greetingForHour(h) {
+      if (h < 11) return "Selamat pagi";
+      if (h < 15) return "Selamat siang";
+      if (h < 19) return "Selamat sore";
+      return "Selamat malam";
+    }
+    function levelForXp(xp) {
+      let cur = LEVELS[0], next = null;
+      for (let i = 0; i < LEVELS.length; i++) {
+        if (xp >= LEVELS[i].xp) { cur = LEVELS[i]; next = LEVELS[i + 1] || null; }
+      }
+      return { level: cur.level, name: cur.name, floor: cur.xp, next: next };
+    }
+    function hashStr(str) {
+      let h = 2166136261;
+      for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+      return h >>> 0;
+    }
+    function mulberry32(seed) {
+      let a = seed >>> 0;
+      return function () {
+        a |= 0; a = (a + 0x6D2B79F5) | 0;
+        let t = Math.imul(a ^ (a >>> 15), 1 | a);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+    function dailySet(ds, bank) {
+      const rnd = mulberry32(hashStr("sobat-" + ds));
+      const idx = bank.map((_, i) => i);
+      for (let i = idx.length - 1; i > 0; i--) {
+        const j = Math.floor(rnd() * (i + 1));
+        const t = idx[i]; idx[i] = idx[j]; idx[j] = t;
+      }
+      return idx.slice(0, 10).map((i) => bank[i]);
+    }
+    function isBestAnswer(q, letter) {
+      if (!letter) return false;
+      if (q.subtes === "TKP") return ((q.skorTkp || {})[letter] || 0) === 5;
+      return letter === q.kunci;
+    }
+    function answerScore(q, letter) {
+      if (!letter) return 0;
+      if (q.subtes === "TKP") return (q.skorTkp || {})[letter] || 0;
+      return letter === q.kunci ? 5 : 0;
+    }
+    function weakestCategory(stats) {
+      let weakest = null, worst = Infinity;
+      ["TWK", "TIU", "TKP"].forEach((cat) => {
+        const s = stats[cat];
+        if (s && s.total > 0) {
+          const ratio = s.correct / s.total;
+          if (ratio < worst) { worst = ratio; weakest = cat; }
+        }
+      });
+      return weakest;
+    }
+    // streak: any XP activity on a date. Returns true if streak changed.
+    function registerActivity(s, ds) {
+      if (s.lastActivityDate === ds) return false;
+      s.streak = (s.lastActivityDate === shiftDateStr(ds, -1)) ? (s.streak || 0) + 1 : 1;
+      s.lastActivityDate = ds;
+      if (s.streak > (s.maxStreak || 0)) s.maxStreak = s.streak;
+      return true;
+    }
+    function awardXp(s, amount, ds) {
+      s.xp = (s.xp || 0) + amount;
+      registerActivity(s, ds || dateStr());
+      return amount;
+    }
+    const CATEGORY_TIPS = {
+      TWK: "Buat TWK: kategori ini paling bisa dikejar dengan hafalan + pemahaman rutin — Pancasila, UUD 1945, sejarah, dan NKRI. Cicil sedikit tiap hari, jangan ditumpuk.",
+      TIU: "Buat TIU: latih kecepatan dengan timer. Pakai aturan emas — mentok 30–40 detik di satu soal, lewati dulu dan kembali lagi nanti. Di TIU, waktu adalah skor.",
+      TKP: "Buat TKP: biasakan memilih jawaban yang paling profesional dan berorientasi pelayanan. Di TKP nggak ada jawaban salah total — yang ada skor 1 sampai 5, jadi selalu pilih yang paling melayani."
+    };
+    function diaryReply(text, ctx) {
+      const t = " " + String(text || "").toLowerCase() + " ";
+      const name = ctx.companionName || "Temanmu";
+      if (/(capek|lelah|pusing|ngantuk|letih|burnout|penat)/.test(t)) {
+        return { branch: "istirahat", text: name + " dengar kamu — capek itu sinyal, bukan kegagalan. Malam ini cukup: istirahat yang benar, besok kita jalan lagi dengan porsi lebih ringan (misalnya 5 soal ulang aja). Streak-mu aman selama kamu tetap muncul sebentar. Badan yang segar menyerap materi jauh lebih cepat daripada kepala yang dipaksa. 🌙" };
+      }
+      if (/(semangat|optimis|siap|mantap|gas|yakin bisa|percaya diri)/.test(t)) {
+        return { branch: "momentum", text: "Nah, energi kayak gini yang mahal! 🔥 Selagi semangatnya lagi naik, kunci momentumnya: selesaikan set latihan hari ini dan tandai satu topik buat besok. Orang yang lolos itu bukan yang semangatnya paling besar, tapi yang mengubah semangat jadi kebiasaan. Kamu lagi melakukan persis itu." };
+      }
+      if (/(bingung|susah|sulit|stuck|mentok|tidak bisa|nggak bisa|gak bisa|ngga bisa|pusing mikir)/.test(t)) {
+        return { branch: "strategi", text: "Wajar banget ngerasa mentok — semua pejuang CPNS lewat fase itu. Coba pakai cara ini: (1) mulai dari kategori terkuatmu biar ritme jalan, (2) terapkan aturan emas 30–40 detik — soal yang bikin stuck, lewati dulu dan kembali lagi nanti, (3) ulang soal yang pernah salah di menu Ulang Soal. Mentok di satu soal bukan berarti nggak bisa; biasanya cuma soal urutan. Kamu tetap maju kok. 🌱" };
+      }
+      const cats = ["TWK", "TIU", "TKP"];
+      for (let i = 0; i < cats.length; i++) {
+        if (t.indexOf(" " + cats[i].toLowerCase() + " ") >= 0 || t.indexOf(cats[i].toLowerCase()) >= 0) {
+          return { branch: "kategori-" + cats[i], text: CATEGORY_TIPS[cats[i]] + " Dan ingat, kategori yang terasa berat hari ini sering jadi kategori yang paling cepat naik skornya kalau dilatih terarah." };
+        }
+      }
+      return { branch: "refleksi", text: "Makasih sudah nulis hari ini. 📔 Kedengarannya sederhana, tapi orang yang mau mencatat proses belajarnya biasanya jauh lebih sadar arah daripada yang cuma jalan terus. Besok, ambil satu langkah kecil aja: selesaikan latihan harian atau ulang satu soal lama. Aku di sini, nemenin tiap langkahnya." };
+    }
+    function companionMessage(s, ds) {
+      const buddy = COMPANIONS[s.companion] || COMPANIONS.bisa;
+      if ((s.reviewQueue || []).length > 0) {
+        return "Ada " + s.reviewQueue.length + " soal yang nunggu diulang. Ulang sebentar biar makin nempel — soal yang pernah salah itu justru guru terbaikmu. 🔁";
+      }
+      if (s.lastActivityDate === shiftDateStr(ds, -1) && s.streak > 0) {
+        return "Streak-mu lagi jalan " + s.streak + " hari! 🔥 Jangan putus hari ini — cukup satu aktivitas kecil aja, misalnya jawab 3 soal atau tulis diary pendek.";
+      }
+      const dReg = daysUntil(REG_CLOSE, ds);
+      if (dReg >= 0 && dReg <= 30) {
+        return "Pendaftaran CPNS tutup " + dReg + " hari lagi (21 Des 2026). Nggak perlu panik — perlu konsisten. Satu langkah kecil hari ini, yuk. ⏳";
+      }
+      const dayIdx = Math.abs(hashStr(ds)) % MOTIVATIONS.length;
+      return MOTIVATIONS[dayIdx] + " — " + buddy.name;
+    }
+    function defaultState() {
+      return {
+        version: 1, xp: 0, companion: "bisa",
+        streak: 0, maxStreak: 0, lastActivityDate: null,
+        daily: { date: null, answers: {}, bonusAwarded: false },
+        reviewQueue: [], reviewClearedTotal: 0, reviewSession: {},
+        checklist: {}, checklistXp: {},
+        diary: {}, diaryXpDates: {},
+        stats: { TWK: { correct: 0, total: 0 }, TIU: { correct: 0, total: 0 }, TKP: { correct: 0, total: 0 } },
+        paywallDismissed: {}
+      };
+    }
+    function badgesEarned(s) {
+      const allItems = [];
+      CHECKLIST.forEach((g) => g.items.forEach((it) => allItems.push(it.id)));
+      const diaryCount = Object.keys(s.diary || {}).length;
+      const totalAnswered = ["TWK", "TIU", "TKP"].reduce((acc, c) => acc + ((s.stats[c] || {}).total || 0), 0);
+      return {
+        "langkah-pertama": totalAnswered > 0,
+        "streak-3": (s.maxStreak || 0) >= 3,
+        "streak-7": (s.maxStreak || 0) >= 7,
+        "checklist-tuntas": allItems.length > 0 && allItems.every((id) => s.checklist[id]),
+        "rajin-ngulang": (s.reviewClearedTotal || 0) >= 5,
+        "penulis-setia": diaryCount >= 3
+      };
+    }
+
+    // ------------------------- state persistence -------------------------
+    let state = defaultState();
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.version === 1) {
+            const d = defaultState();
+            state = Object.assign(d, parsed);
+            state.daily = Object.assign({ date: null, answers: {}, bonusAwarded: false }, parsed.daily || {});
+            state.stats = Object.assign(d.stats, parsed.stats || {});
+          }
+        }
+      } catch (e) { /* storage unavailable — jalan terus dengan state kosong */ }
+      const today = dateStr();
+      if (state.daily.date !== today) {
+        state.daily = { date: today, answers: {}, bonusAwarded: false };
+      }
+    }
+    function saveState() {
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) { /* abaikan */ }
+    }
+
+    // ------------------------- UI -------------------------
+    function $(id) { return document.getElementById(id); }
+    function escapeHtml(str) {
+      return String(str == null ? "" : str)
+        .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+    }
+    let toastTimer = null;
+    function toast(msg) {
+      const slot = $("toastSlot");
+      slot.innerHTML = '<div class="toast">' + escapeHtml(msg) + "</div>";
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { slot.innerHTML = ""; }, 2600);
+    }
+    function buddy() { return COMPANIONS[state.companion] || COMPANIONS.bisa; }
+    function questionById(id) { return QUESTIONS.find((q) => q.id === id) || null; }
+
+    function paywallHtml(dismissible, slotId) {
+      return '<div class="paywall">' +
+        (dismissible ? '<button type="button" class="dismiss" data-dismiss-paywall="' + slotId + '" aria-label="Tutup">✕</button>' : "") +
+        '<span class="trial-badge">VERSI TRIAL</span>' +
+        '<h2 style="margin-top:8px;">Yang kamu pakai ini versi trial 🌱</h2>' +
+        "<p class=\"small\">Sobat CPNS menemanimu <strong>gratis selamanya</strong> — tracker, checklist, diary, dan latihan harian tetap milikmu. Versi lengkapnya adalah ruang ujiannya:</p>" +
+        "<ul>" +
+        "<li><strong>Tryout penuh 110 soal / 100 menit</strong> — format CAT seperti hari-H</li>" +
+        "<li><strong>Diagnosis kategori terlemah + urutan pengerjaan personal</strong></li>" +
+        "<li><strong>Tips &amp; Trik Lolos SKD</strong> — metode dari PNS yang sudah lolos</li>" +
+        "<li><strong>Tryout Bareng tiap Minggu</strong> — latihan serentak bareng pejuang lain</li>" +
+        "</ul>" +
+        '<div class="price">Rp12.000 <span class="small muted" style="font-size:13px;font-weight:600;">sekali bayar</span></div>' +
+        '<p class="small muted">Beli di Lynk.id — setelah pembayaran terkonfirmasi, kamu menerima akses penuh ke aplikasi Pasti Bisa yang lengkap.</p>' +
+        '<a class="btn btn-primary btn-block" href="' + PAID_URL + '" target="_blank" rel="noopener">Buka Versi Lengkap — Pasti Bisa ⭐</a>' +
+        "</div>";
+    }
+    function renderPaywalls() {
+      const today = dateStr();
+      if (!state.paywallDismissed["home-" + today]) {
+        $("homePaywallSlot").innerHTML = paywallHtml(true, "home");
+      } else { $("homePaywallSlot").innerHTML = ""; }
+      $("fullPaywallSlot").innerHTML = paywallHtml(false, "full");
+      document.querySelectorAll("[data-dismiss-paywall]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.paywallDismissed["home-" + dateStr()] = true;
+          saveState(); renderPaywalls();
+        });
+      });
+    }
+
+    function renderHome() {
+      const now = new Date();
+      const today = dateStr(now);
+      $("greetingText").textContent = greetingForHour(now.getHours()) + ", pejuang CPNS!";
+      $("todayText").textContent = now.toLocaleDateString("id-ID", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+      const dReg = daysUntil(REG_CLOSE, today);
+      const dSkd = daysUntil(SKD_START, today);
+      $("chipReg").textContent = dReg >= 0 ? dReg + " hari" : "sudah lewat";
+      $("chipSkd").textContent = dSkd >= 0 ? dSkd + " hari" : "sedang berjalan";
+      const b = buddy();
+      $("buddyAvatar").textContent = b.emoji;
+      $("buddyNameLine").textContent = b.name + " bilang:";
+      $("buddyMessage").textContent = companionMessage(state, today);
+      $("topXp").textContent = "⭐ " + state.xp + " XP";
+      const lv = levelForXp(state.xp);
+      $("levelTitle").textContent = "Level " + lv.level + " - " + lv.name;
+      if (lv.next) {
+        const span = lv.next.xp - lv.floor;
+        const done = state.xp - lv.floor;
+        $("levelBar").style.width = Math.min(100, Math.round((done / span) * 100)) + "%";
+        $("levelNextText").textContent = state.xp + " dari " + lv.next.xp + " XP ke Level " + lv.next.level + " (" + lv.next.name + ")";
+      } else {
+        $("levelBar").style.width = "100%";
+        $("levelNextText").textContent = "Level maksimal — kamu siap tempur! 🏆";
+      }
+      $("statStreak").textContent = state.streak;
+      $("statXp").textContent = state.xp;
+      $("statReview").textContent = state.reviewQueue.length;
+      const picker = $("buddyPicker");
+      picker.innerHTML = "";
+      Object.keys(COMPANIONS).forEach((key) => {
+        const c = COMPANIONS[key];
+        const div = document.createElement("button");
+        div.type = "button";
+        div.className = "picker-item" + (state.companion === key ? " active" : "");
+        div.setAttribute("data-buddy", key);
+        div.innerHTML = '<span class="emoji">' + c.emoji + "</span>" + escapeHtml(c.name);
+        div.addEventListener("click", () => {
+          state.companion = key; saveState(); renderHome();
+          toast(c.emoji + " " + c.name + " siap nemenin kamu belajar!");
+        });
+        picker.appendChild(div);
+      });
+      const earned = badgesEarned(state);
+      $("badgeGrid").innerHTML = BADGES.map((bd) =>
+        '<div class="badge-item' + (earned[bd.id] ? "" : " locked") + '">' +
+        '<span class="emoji">' + bd.emoji + "</span>" + escapeHtml(bd.name) +
+        '<div style="font-weight:500;color:var(--muted);font-size:10.5px;">' + escapeHtml(bd.desc) + "</div></div>"
+      ).join("");
+      const set = dailySet(today, QUESTIONS);
+      const answeredCount = set.filter((q) => state.daily.answers[q.id]).length;
+      $("todayProgressText").textContent = answeredCount === 0
+        ? "Belum mulai — 10 soal ringan menunggumu hari ini."
+        : answeredCount < 10
+          ? "Sudah " + answeredCount + " dari 10 soal hari ini. Sedikit lagi, yuk!"
+          : "Set hari ini tuntas! 🎉 Kerja bagus — besok ada set baru.";
+      $("btnGoPractice").textContent = answeredCount >= 10 ? "Lihat Lagi Latihan Hari Ini ✏️" : "Mulai Latihan Harian ✏️";
+      $("btnGoReview").classList.toggle("hidden", state.reviewQueue.length === 0);
+    }
+
+    function feedbackHtml(q, letter) {
+      const best = isBestAnswer(q, letter);
+      const score = answerScore(q, letter);
+      let head;
+      if (q.subtes === "TKP") {
+        head = best ? "Pilihan terbaik! Skor 5/5 🎉" : "Dapat skor " + score + "/5 — di TKP nggak ada jawaban salah total, yang ada pilihan yang lebih baik. Pilihan skor 5 ada di pembahasan ya.";
+      } else {
+        head = best ? "Benar! +5 poin 🎉" : "Belum tepat — kunci: " + q.kunci + ". Nggak apa-apa, soal ini masuk antrean Ulang Soal biar bisa kamu taklukkan nanti. 💪";
+      }
+      return '<div class="feedback ' + (best ? "ok" : "no") + '"><strong>' + head + "</strong><br/>" +
+        '<span class="small"><strong>Pembahasan:</strong> ' + escapeHtml(q.pembahasan) + "</span></div>";
+    }
+
+    function questionCard(q, answeredLetter, onAnswer, badgeText) {
+      const card = document.createElement("div");
+      card.className = "q-card";
+      let html = '<div class="q-meta"><span class="tag">' + escapeHtml(q.subtes) + '</span>' +
+        '<span class="tag tag-cat">' + escapeHtml(q.topik) + "</span>" +
+        (badgeText ? '<span class="tag">' + escapeHtml(badgeText) + "</span>" : "") + "</div>" +
+        '<div class="q-text">' + escapeHtml(q.soal) + "</div>";
+      card.innerHTML = html;
+      const optsWrap = document.createElement("div");
+      ["A", "B", "C", "D", "E"].forEach((letter) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "opt-btn";
+        btn.setAttribute("data-qid", q.id);
+        btn.setAttribute("data-letter", letter);
+        if (answeredLetter) {
+          btn.disabled = true;
+          if (isBestAnswer(q, letter)) btn.classList.add("correct");
+          if (answeredLetter === letter && !isBestAnswer(q, letter)) btn.classList.add("wrong");
+        }
+        btn.innerHTML = '<span class="letter">' + letter + "</span><span>" + escapeHtml(q.opsi[letter]) + "</span>";
+        btn.addEventListener("click", () => onAnswer(q, letter));
+        optsWrap.appendChild(btn);
+      });
+      card.appendChild(optsWrap);
+      if (answeredLetter) {
+        const fb = document.createElement("div");
+        fb.innerHTML = feedbackHtml(q, answeredLetter);
+        card.appendChild(fb);
+      }
+      return card;
+    }
+
+    function renderPractice() {
+      const today = dateStr();
+      const set = dailySet(today, QUESTIONS);
+      const wrap = $("dailyWrap");
+      wrap.innerHTML = "";
+      set.forEach((q, i) => {
+        wrap.appendChild(questionCard(q, state.daily.answers[q.id] || null, answerDaily, "Soal " + (i + 1) + "/10"));
+      });
+      const answeredCount = set.filter((q) => state.daily.answers[q.id]).length;
+      const slot = $("dailyDoneSlot");
+      if (answeredCount >= 10) {
+        const weakest = weakestCategory(state.stats);
+        slot.innerHTML = '<div class="card card-mint"><h2>Set Hari Ini Tuntas! 🎉</h2>' +
+          '<p class="small" style="margin:0;">Bonus +10 XP sudah masuk. ' +
+          (weakest ? "Dari semua latihanmu, kategori yang paling perlu perhatian saat ini: <strong>" + weakest + "</strong>. Di Versi Lengkap, diagnosisnya dihitung dari 110 soal — jauh lebih presisi." : "Besok ada 10 soal lagi menunggumu.") +
+          "</p></div>" + paywallHtml(false, "practice");
+      } else { slot.innerHTML = ""; }
+      $("reviewCountLabel").textContent = "(" + state.reviewQueue.length + ")";
+      renderReview();
+    }
+
+    function answerDaily(q, letter) {
+      if (state.daily.answers[q.id]) return;
+      state.daily.answers[q.id] = letter;
+      const best = isBestAnswer(q, letter);
+      awardXp(state, best ? 5 : 2);
+      state.stats[q.subtes].total += 1;
+      if (best) state.stats[q.subtes].correct += 1;
+      if (!best && state.reviewQueue.indexOf(q.id) < 0) state.reviewQueue.push(q.id);
+      const today = dateStr();
+      const set = dailySet(today, QUESTIONS);
+      const answeredCount = set.filter((x) => state.daily.answers[x.id]).length;
+      if (answeredCount >= 10 && !state.daily.bonusAwarded) {
+        state.daily.bonusAwarded = true;
+        awardXp(state, 10);
+        toast("Set tuntas! Bonus +10 XP 🎉");
+      } else {
+        toast(best ? "Benar! +5 XP ⭐" : "Tetap +2 XP karena sudah berani mencoba 💪");
+      }
+      saveState(); renderPractice(); renderHome();
+    }
+
+    function renderReview() {
+      const wrap = $("reviewWrap");
+      wrap.innerHTML = "";
+      if (state.reviewQueue.length === 0) {
+        wrap.innerHTML = '<div class="card"><h2>Antrean Ulang Kosong 🎉</h2><p class="small muted" style="margin:0;">Belum ada soal yang perlu diulang. Kalau nanti ada jawaban yang belum tepat, soalnya mampir ke sini biar bisa kamu taklukkan pelan-pelan.</p></div>';
+        return;
+      }
+      const intro = document.createElement("div");
+      intro.className = "card card-mint";
+      intro.innerHTML = "<h2>Ulang Soal 🔁</h2><p class=\"small muted\" style=\"margin:0;\">" + state.reviewQueue.length + " soal menunggu. Jawab dengan jawaban terbaik untuk mengeluarkannya dari antrean (+4 XP). Salah lagi? Santai, dia tetap di sini sampai kamu berhasil.</p>";
+      wrap.appendChild(intro);
+      state.reviewQueue.slice().forEach((qid) => {
+        const q = questionById(qid);
+        if (!q) return;
+        const sessionLetter = state.reviewSession[qid] || null;
+        // keepOpen: tombol tetap bisa diklik walau sudah pernah mencoba —
+        // jawaban benar yang mengeluarkan soal dari antrean, bukan kunci tombol.
+        const card = questionCard(q, null, answerReview, "Ulang Soal");
+        if (sessionLetter) {
+          if (isBestAnswer(q, sessionLetter)) {
+            // seharusnya sudah keluar antrean; abaikan
+          } else {
+            card.querySelectorAll(".opt-btn").forEach((btn) => {
+              const L = btn.getAttribute("data-letter");
+              if (L === sessionLetter) btn.classList.add("wrong");
+            });
+            const fb = document.createElement("div");
+            fb.innerHTML = feedbackHtml(q, sessionLetter);
+            card.appendChild(fb);
+            const note = document.createElement("p");
+            note.className = "small muted";
+            note.style.margin = "8px 0 0";
+            note.textContent = "Percobaan terakhirmu belum tepat — baca pembahasannya, lalu coba lagi. Tombolnya tetap terbuka kok. 💪";
+            card.appendChild(note);
+          }
+        }
+        wrap.appendChild(card);
+      });
+    }
+
+    function answerReview(q, letter) {
+      const best = isBestAnswer(q, letter);
+      if (best) {
+        state.reviewQueue = state.reviewQueue.filter((id) => id !== q.id);
+        delete state.reviewSession[q.id];
+        state.reviewClearedTotal += 1;
+        awardXp(state, 4);
+        toast("Berhasil ditaklukkan! +4 XP 🔁");
+      } else {
+        state.reviewSession[q.id] = letter;
+        toast("Hampir! Coba baca pembahasannya, lalu coba lagi ya 💪");
+      }
+      saveState(); renderPractice(); renderHome();
+    }
+
+    function setPracticeMode(mode) {
+      $("segDaily").classList.toggle("active", mode === "daily");
+      $("segReview").classList.toggle("active", mode === "review");
+      $("dailyWrap").classList.toggle("hidden", mode !== "daily");
+      $("dailyDoneSlot").classList.toggle("hidden", mode !== "daily");
+      $("reviewWrap").classList.toggle("hidden", mode !== "review");
+    }
+
+    function renderChecklist() {
+      const wrap = $("checklistWrap");
+      wrap.innerHTML = "";
+      let done = 0, total = 0;
+      CHECKLIST.forEach((group) => {
+        const card = document.createElement("div");
+        card.className = "card";
+        let html = "<h2>" + escapeHtml(group.group) + "</h2>";
+        group.items.forEach((item) => {
+          total += 1;
+          const checked = !!state.checklist[item.id];
+          if (checked) done += 1;
+          html += '<label class="check-item' + (checked ? " done" : "") + '">' +
+            '<input type="checkbox" data-check="' + item.id + '"' + (checked ? " checked" : "") + " />" +
+            "<span>" + escapeHtml(item.label) + "</span></label>";
+        });
+        card.innerHTML = html;
+        wrap.appendChild(card);
+      });
+      wrap.querySelectorAll("[data-check]").forEach((box) => {
+        box.addEventListener("change", () => {
+          const id = box.getAttribute("data-check");
+          state.checklist[id] = box.checked;
+          if (box.checked && !state.checklistXp[id]) {
+            state.checklistXp[id] = true;
+            awardXp(state, 5);
+            toast("Checklist +5 XP ✅");
+          }
+          saveState(); renderChecklist(); renderHome();
+        });
+      });
+      $("checkBar").style.width = total ? Math.round((done / total) * 100) + "%" : "0%";
+      $("checkProgressText").textContent = done + " dari " + total + " sudah siap." + (done === total && total > 0 ? " Semua tuntas — lencana Checklist Tuntas terkumpul! 🎉" : "");
+    }
+
+    function diaryDataLines() {
+      const weakest = weakestCategory(state.stats);
+      return "<strong>YANG AKU LIHAT DARIMU</strong><br/>" +
+        "🔥 Streak: " + state.streak + " hari • ⭐ Total XP: " + state.xp + "<br/>" +
+        "🎯 Kategori terlemah sejauh ini: " + (weakest ? weakest : "belum cukup data — latihan dulu ya") + "<br/>" +
+        "🔁 Soal di antrean ulang: " + state.reviewQueue.length;
+    }
+    function renderDiary() {
+      const today = dateStr();
+      $("diaryInput").value = state.diary[today] || "";
+      const slot = $("diaryReplySlot");
+      if (state.diary[today]) {
+        const reply = diaryReply(state.diary[today], { companionName: buddy().name });
+        slot.innerHTML = '<div class="feedback ok"><div class="small" style="margin-bottom:8px;">' + diaryDataLines() + "</div>" +
+          "<strong>Saran untuk Jurnalmu</strong> — dari " + escapeHtml(buddy().name) + ":<br/>" + escapeHtml(reply.text) + "</div>";
+      } else { slot.innerHTML = ""; }
+      const dates = Object.keys(state.diary).filter((d) => d !== today).sort().reverse();
+      $("diaryHistory").innerHTML = dates.length === 0
+        ? '<p class="small muted" style="margin:0;">Belum ada diary sebelumnya. Yang pertama selalu yang paling berani. 🌱</p>'
+        : dates.map((d) =>
+            '<div class="diary-entry"><div class="date">' + escapeHtml(new Date(d + "T00:00:00").toLocaleDateString("id-ID", { weekday: "long", day: "numeric", month: "long", year: "numeric" })) + "</div>" +
+            '<div class="small">' + escapeHtml(state.diary[d]) + "</div></div>"
+          ).join("");
+    }
+    function saveDiary() {
+      const today = dateStr();
+      const text = $("diaryInput").value.trim();
+      if (!text) { toast("Tulis dulu sedikit ya — satu kalimat pun cukup 📔"); return; }
+      state.diary[today] = text;
+      if (!state.diaryXpDates[today]) {
+        state.diaryXpDates[today] = true;
+        awardXp(state, 8);
+        toast("Diary tersimpan! +8 XP 📔");
+      } else {
+        toast("Diary hari ini diperbarui 📔");
+      }
+      saveState(); renderDiary(); renderHome();
+    }
+
+    const VIEWS = ["viewHome", "viewPractice", "viewChecklist", "viewDiary", "viewFull"];
+    function showView(id) {
+      VIEWS.forEach((v) => $(v).classList.toggle("hidden", v !== id));
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.getAttribute("data-view") === id);
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function init() {
+      loadState();
+      renderHome(); renderPractice(); renderChecklist(); renderDiary(); renderPaywalls();
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => showView(btn.getAttribute("data-view")));
+      });
+      $("btnGoPractice").addEventListener("click", () => { setPracticeMode("daily"); showView("viewPractice"); });
+      $("btnGoReview").addEventListener("click", () => { setPracticeMode("review"); showView("viewPractice"); });
+      $("segDaily").addEventListener("click", () => setPracticeMode("daily"));
+      $("segReview").addEventListener("click", () => setPracticeMode("review"));
+      $("btnSaveDiary").addEventListener("click", saveDiary);
+    }
+
+    if (typeof document !== "undefined") {
+      document.addEventListener("DOMContentLoaded", init);
+    }
+    if (typeof module !== "undefined" && module.exports) {
+      module.exports = {
+        QUESTIONS, LEVELS, COMPANIONS, CHECKLIST, BADGES, PAID_URL,
+        dateStr, shiftDateStr, daysUntil, greetingForHour, levelForXp,
+        dailySet, isBestAnswer, answerScore, weakestCategory,
+        registerActivity, awardXp, diaryReply, companionMessage,
+        defaultState, badgesEarned
+      };
+    }
+  </script>
+</body>
+</html>

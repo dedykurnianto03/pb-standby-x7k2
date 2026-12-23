@@ -141,7 +141,13 @@ body{background:linear-gradient(180deg,#f4f1ff,#fff7e6 55%,#e8f8ff);min-height:1
   <div class="progresslabel" id="progLabel">Ayo mulai belajar, Nadine! 💪</div><div class="mascot" id="mascot">🦉 Halo Nadine! Ketuk tombol suara, dengarkan, lalu tirukan keras-keras ya!</div>
 </header>
 
-<div class="mission" id="mission">🎯 Misi hari ini: hafalkan 5 kata!</div><h2>⭐ Pilih Level</h2><div class="levels"><button class="level" id="lv1" onclick="setLevel(1)">🌱 Mudah</button><button class="level" id="lv2" onclick="setLevel(2)">🚀 Sedang</button><button class="level" id="lv3" onclick="setLevel(3)">🏆 Sulit</button></div><h2>1. Pilih Topik 🎯</h2>
+<div class="mission" id="mission">🎯 Misi hari ini</div>
+<div class="levels" id="targetRow">
+<button class="level" onclick="setTarget(5)">🎯 5/hari</button>
+<button class="level" onclick="setTarget(10)">🎯 10/hari</button>
+<button class="level" onclick="setTarget(20)">🎯 20/hari</button>
+<button class="level" onclick="setTarget(30)">🎯 30/hari</button>
+</div><h2>⭐ Pilih Level</h2><div class="levels"><button class="level" id="lv1" onclick="setLevel(1)">🌱 Mudah</button><button class="level" id="lv2" onclick="setLevel(2)">🚀 Sedang</button><button class="level" id="lv3" onclick="setLevel(3)">🏆 Sulit</button></div><h2>1. Pilih Topik 🎯</h2>
 <div class="topics" id="topics"></div>
 
 <h2>2. Pilih Cara Belajar 🚀</h2>
@@ -152,6 +158,10 @@ body{background:linear-gradient(180deg,#f4f1ff,#fff7e6 55%,#e8f8ff);min-height:1
   <button class="mode m4" onclick="startSpell()">🔤 Eja dari Suara<small>Dengar pronounce, susun huruf</small></button>
   <button class="mode m5" onclick="startMemory()">🎴 Cocokkan Kartu<small>Ingat pasangan gambar & kata</small></button>
   <button class="mode m6" onclick="startReview()">🧠 Ulang Kata Sulit<small>Yang belum hafal diulang lagi</small></button>
+  <button class="mode m3" onclick="startChant()">🎵 Chant &amp; Gerak<small>Metode English 1: lagu + gerakan</small></button>
+  <button class="mode m2" onclick="startDialog()">💬 Dialog Seru<small>Learn–Try–Apply: ngobrol beneran</small></button>
+  <button class="mode m4" onclick="startPhonics()">🔡 Phonics<small>Bunyi huruf A–Z</small></button>
+  <button class="mode m1" onclick="startVocab()">🌍 Jelajah 5000 Kata<small>Target harian, bertahap sampai 5000</small></button>
 </div>
 
 <section class="panel" id="panel">
@@ -165,7 +175,7 @@ body{background:linear-gradient(180deg,#f4f1ff,#fff7e6 55%,#e8f8ff);min-height:1
   <button id="installBtn" style="display:none">⬇️ Pasang Sekarang</button>
 </div>
 
-<p class="note">Materi mengikuti tema kosakata Cambridge Primary English Stage 3 / Young Learners (Starters–Movers): keluarga, sekolah, hewan, makanan, tubuh, rumah, pakaian, cuaca &amp; kegiatan. Suara pronounce asli tertanam di app (tidak tergantung TTS HP), ada bunyi benar/salah, level Mudah–Sulit, cocokkan kartu, dan ulang kata sulit biar cepat hafal. Progres tersimpan otomatis di HP ini.</p>
+<p class="note">Materi mengikuti tema kosakata Cambridge Primary English Stage 3 / Young Learners (Starters–Movers): keluarga, sekolah, hewan, makanan, tubuh, rumah, pakaian, cuaca &amp; kegiatan. Suara pronounce asli tertanam di app (tidak tergantung TTS HP), ada bunyi benar/salah, level Mudah–Sulit, cocokkan kartu, ulang kata sulit, metode English 1 (Learn–Try–Apply, chant & gerak, dialog, phonics), Jelajah 5000 kata dengan target harian dan streak. Progres tersimpan otomatis di HP ini.</p>
 
 <script>
 "use strict";
@@ -247,9 +257,10 @@ var TOPICS=[
 var TOTAL=0; TOPICS.forEach(function(t){TOTAL+=t.words.length});
 
 /* ===== STATE ===== */
-var store={stars:0,score:0,mastered:{},hard:{},level:1,today:{}};
+var store={stars:0,score:0,mastered:{},hard:{},level:1,today:{},dailyTarget:10,vocabIdx:0,vocabMastered:{},streakDays:0,lastDay:""};
 try{var saved=localStorage.getItem("nadine-english-eazy");if(saved){var p=JSON.parse(saved);for(var k in p)store[k]=p[k]}}catch(e){}
 if(!store.hard)store.hard={};if(!store.today)store.today={};if(!store.level)store.level=1;
+if(!store.dailyTarget)store.dailyTarget=10;if(store.vocabIdx==null)store.vocabIdx=0;if(!store.vocabMastered)store.vocabMastered={};
 function save(){try{localStorage.setItem("nadine-english-eazy",JSON.stringify(store))}catch(e){}}
 var curTopic=TOPICS[0];
 
@@ -314,8 +325,10 @@ function refreshStats(){
     "Sudah "+pct+"% kata dikuasai. Terus semangat! 🌟";
   renderTopics();
   for(var l=1;l<=3;l++){var b=$("lv"+l);if(b)b.className="level"+(store.level===l?" sel":"")}
-  var tc=todayCount(),ms=$("mission");
-  if(ms)ms.textContent=tc>=5?"🏆 Misi hari ini selesai! "+tc+" kata dipelajari. Hebat, Nadine!":"🎯 Misi hari ini: hafalkan 5 kata — sudah "+tc+"/5. Semangat!";
+  var tc=todayCount(),ms=$("mission"),tg=store.dailyTarget;
+  var vm=Object.keys(store.vocabMastered).length;
+  if(ms)ms.innerHTML=(tc>=tg?"🏆 Target hari ini tercapai! "+tc+"/"+tg+" kata. Hebat, Nadine!":"🎯 Target hari ini: "+tc+"/"+tg+" kata — "+(tg-tc)+" lagi, semangat!")+"<br>🌍 Jelajah 5000: "+vm+"/5000 kata dikuasai • 🔥 "+(store.streakDays||0)+" hari beruntun";
+  var tr=$("targetRow");if(tr){var btns=tr.querySelectorAll(".level");[5,10,20,30].forEach(function(v,i){btns[i].className="level"+(tg===v?" sel":"")})}
 }
 function renderTopics(){
   $("topics").innerHTML=TOPICS.map(function(t){
@@ -548,6 +561,131 @@ function gradeReview(ok){
   var w=rev.list[rev.i];
   if(ok){sfx("correct");markHard(w[0],-2);award(w[0],2,5);praise()}else{sfx("wrong");markHard(w[0],2);setTimeout(function(){playKey("p_tryagain")},500)}
   rev.i++;setTimeout(showReview,650);refreshStats();
+}
+
+
+/* ===== TARGET HARIAN + STREAK ===== */
+function setTarget(n){store.dailyTarget=n;save();sfx("click");refreshStats();
+  $("mascot").textContent="🦉 Target baru: "+n+" kata setiap hari. Sedikit-sedikit, lama-lama 5000!";}
+function touchStreak(){
+  var today=new Date().toISOString().slice(0,10);
+  if(store.lastDay===today)return;
+  var y=new Date(Date.now()-864e5).toISOString().slice(0,10);
+  store.streakDays=(store.lastDay===y)?(store.streakDays||0)+1:1;
+  store.lastDay=today;save();
+}
+/* ===== JELAJAH 5000 KATA ===== */
+var VOCAB=null,voc={list:[],i:0,shown:false};
+function speakOnline(word){
+  if(playKey(wordKey(word)))return;
+  try{player.pause();player.src="https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=en-GB&q="+encodeURIComponent(word);
+  var pr=player.play();if(pr&&pr.catch)pr.catch(function(){speak(word)});}catch(e){speak(word)}
+}
+function startVocab(){
+  openPanel("🌍 Jelajah 5000 Kata");
+  if(VOCAB){beginVocab();return}
+  $("panelBody").innerHTML='<div class="q">Memuat 5000 kata… 🌍</div>';
+  fetch("vocab5000.json").then(function(r){return r.json()}).then(function(d){VOCAB=d;beginVocab()})
+  .catch(function(){$("panelBody").innerHTML='<div class="q">Gagal memuat. Cek internet lalu coba lagi ya 📶</div>'});
+}
+function beginVocab(){
+  touchStreak();
+  var start=store.vocabIdx||0,n=store.dailyTarget;
+  voc={list:VOCAB.slice(start,start+n),i:0,shown:false,start:start};
+  if(!voc.list.length){$("panelBody").innerHTML='<div class="card"><div class="bigemo">🏆</div><div class="q">5000 kata selesai semua! Luar biasa, Nadine!</div></div>';confetti();sfx("fanfare");return}
+  showVocab();
+}
+function showVocab(){
+  if(voc.i>=voc.list.length){
+    store.vocabIdx=voc.start+voc.list.length;save();refreshStats();confetti();sfx("fanfare");
+    $("panelBody").innerHTML='<div class="card"><div class="bigemo">🏆</div><div class="q">Target hari ini selesai!<br>Sampai kata ke-'+store.vocabIdx+' dari 5000 🌍</div>'+
+     '<div class="btnrow"><button class="btn btn-next" onclick="startVocab()">➕ Lanjut Lagi</button></div></div>';
+    setTimeout(function(){speak("Amazing, Nadine!")},600);return;
+  }
+  var w=voc.list[voc.i];voc.shown=false;
+  $("panelBody").innerHTML='<div class="card"><div class="counter">Kata ke-'+(voc.start+voc.i+1)+' dari 5000 • Hari ini '+(voc.i+1)+'/'+voc.list.length+'</div>'+
+   '<div class="word">'+esc(w[0])+'</div><div id="vocAns"></div></div>'+
+   '<div class="btnrow"><button class="btn btn-sound" onclick="speakOnline(\''+w[0]+'\')">🔊 Pronounce</button>'+
+   '<button class="btn btn-ghost" onclick="revealVocab()">👀 Artinya</button></div>';
+  setTimeout(function(){speakOnline(w[0])},300);
+}
+function revealVocab(){
+  var w=voc.list[voc.i];voc.shown=true;
+  $("vocAns").innerHTML='<div class="meaning">'+esc(w[1])+'</div>'+
+   '<div class="btnrow"><button class="btn btn-next" onclick="gradeVocab(true)">😄 Hafal</button>'+
+   '<button class="btn btn-ghost" onclick="gradeVocab(false)">🤔 Ulang Besok</button></div>';
+}
+function gradeVocab(ok){
+  var w=voc.list[voc.i];
+  if(ok){store.vocabMastered[w[0]]=1;sfx("correct");award(w[0],2,5);praise()}
+  else{markHard(w[0],2);sfx("click")}
+  voc.i++;save();refreshStats();setTimeout(showVocab,500);
+}
+/* ===== ENGLISH 1: CHANT & GERAK (lagu + TPR) ===== */
+var chant={i:0,timer:null};
+function startChant(){
+  chant.i=0;openPanel("🎵 Chant & Gerak — "+curTopic.name);
+  $("panelBody").innerHTML='<div class="q">Ikuti iramanya: dengar, ucapkan, gerakkan badan! 💃</div><div id="chantBox"></div>'+
+   '<div class="btnrow"><button class="btn btn-next" onclick="chantStep()">▶️ Mulai Chant</button></div>';
+}
+function chantStep(){
+  var words=curTopic.words;
+  if(chant.i>=words.length){$("chantBox").innerHTML='<div class="card"><div class="bigemo">🎉</div><div class="q">Chant selesai! Hebat!</div></div>';confetti();sfx("fanfare");award(words[0][0],3,10);refreshStats();return}
+  var w=words[chant.i];
+  var moves=["👏 Tepuk tangan!","🦘 Lompat kecil!","🙌 Angkat tangan!","👉 Tunjuk gambarnya!","🌀 Putar badan!","👣 Hentak kaki!","🤲 Goyang tangan!","⭐ Pose bintang!"];
+  $("chantBox").innerHTML='<div class="card"><div class="bigemo">'+w[2]+'</div><div class="word">'+esc(w[0])+'</div>'+
+   '<div class="meaning">'+esc(w[1])+'</div><div class="q">'+moves[chant.i%moves.length]+'</div></div>';
+  tone(659,0,.15,"triangle");tone(784,.18,.15,"triangle");
+  speak(w[0]);setTimeout(function(){speak(w[0])},1100);
+  chant.i++;chant.timer=setTimeout(chantStep,2400);
+}
+/* ===== ENGLISH 1: DIALOG (Learn-Try-Apply) ===== */
+var DIALOGS=[
+{q:"👋 Hello! What is your name?",idn:"Halo! Siapa namamu?",opts:["My name is Nadine.","I am a cat.","Good night."],a:0},
+{q:"🌞 How are you today?",idn:"Apa kabarmu hari ini?",opts:["I am fine, thank you!","It is a book.","See you."],a:0},
+{q:"🎂 How old are you?",idn:"Berapa umurmu?",opts:["I am nine years old.","I like rice.","It is blue."],a:0},
+{q:"🍎 Do you like apples?",idn:"Kamu suka apel?",opts:["Yes, I do!","I am a teacher.","Open the door."],a:0},
+{q:"🏫 Where do you go to school?",idn:"Di mana kamu sekolah?",opts:["I go to elementary school.","It is rainy.","My bag is red."],a:0},
+{q:"🐱 What is your favourite animal?",idn:"Hewan kesukaanmu apa?",opts:["My favourite animal is a cat.","I can swim.","Close the window."],a:0},
+{q:"👋 Goodbye! See you tomorrow!",idn:"Sampai jumpa besok!",opts:["Goodbye! See you!","I am hungry.","It is a chair."],a:0},
+{q:"🙏 Thank you very much!",idn:"Terima kasih banyak!",opts:["You are welcome!","I am sleepy.","It is hot."],a:0}];
+var dlg={i:0};
+function startDialog(){dlg.i=0;openPanel("💬 Dialog Seru");showDialog()}
+function showDialog(){
+  if(dlg.i>=DIALOGS.length){$("panelBody").innerHTML='<div class="card"><div class="bigemo">🏆</div><div class="q">Dialog selesai! Kamu berani ngobrol Inggris!</div></div>';confetti();sfx("fanfare");return}
+  var d=DIALOGS[dlg.i];
+  $("panelBody").innerHTML='<div class="q">'+esc(d.q)+'</div><div class="counter">'+esc(d.idn)+'</div>'+
+   '<div class="btnrow"><button class="btn btn-sound" onclick="speakOnline(dialogQ())">🔊 Dengarkan</button></div>'+
+   '<div class="opts">'+shuffle(d.opts.map(function(o,i){return{o:o,i:i}})).map(function(x){
+     return '<button class="opt" onclick="answerDialog(this,'+x.i+')">'+esc(x.o)+'</button>'}).join("")+'</div>'+
+   '<div class="feedback" id="fb"></div><div class="counter">Dialog '+(dlg.i+1)+' dari '+DIALOGS.length+'</div>';
+  setTimeout(function(){speakOnline(dialogQ())},350);
+}
+function dialogQ(){return DIALOGS[dlg.i].q.replace(/^[^A-Za-z]+/,"")}
+function answerDialog(btn,idx){
+  var d=DIALOGS[dlg.i],fb=$("fb");
+  document.querySelectorAll(".opt").forEach(function(o){o.disabled=true});
+  if(idx===d.a){btn.classList.add("right");sfx("correct");award("dialog"+dlg.i,2,10);
+    fb.textContent=praise()+" Ucapkan keras-keras ya! 🎉";fb.className="feedback ok";
+    setTimeout(function(){speakOnline(d.opts[d.a])},900);}
+  else{btn.classList.add("wrong");sfx("wrong");fb.textContent="Belum tepat. Jawabannya: "+d.opts[d.a];fb.className="feedback no";
+    setTimeout(function(){speakOnline(d.opts[d.a])},700);}
+  refreshStats();setTimeout(function(){dlg.i++;showDialog()},2800);
+}
+/* ===== PHONICS A-Z ===== */
+var PHONICS="abcdefghijklmnopqrstuvwxyz".split("").map(function(c){
+  var ex={a:"apple",b:"bag",c:"cat",d:"dog",e:"egg",f:"fish",g:"garden",h:"hat",i:"in",j:"jump",k:"key",l:"leg",m:"mother",n:"nose",o:"orange",p:"pencil",q:"queen",r:"rabbit",s:"sister",t:"teacher",u:"up",v:"van",w:"water",x:"box",y:"yellow",z:"zoo"};
+  return[c,ex[c]]});
+function startPhonics(){
+  openPanel("🔡 Phonics — Bunyi Huruf");
+  $("panelBody").innerHTML='<div class="q">Ketuk huruf, dengar bunyinya, tirukan! 🔡</div><div class="memgrid">'+
+   PHONICS.map(function(p){return '<button class="mem" onclick="tapPhonic(this,\''+p[0]+'\',\''+p[1]+'\')">'+p[0].toUpperCase()+'</button>'}).join("")+
+   '</div><div class="feedback" id="fb"></div>';
+}
+function tapPhonic(btn,letter,word){
+  sfx("click");btn.classList.add("open");btn.textContent=letter.toUpperCase()+" • "+word;
+  $("fb").textContent=letter.toUpperCase()+" is for "+word+"!";$("fb").className="feedback ok";
+  speakOnline(letter);setTimeout(function(){speakOnline(word)},900);
 }
 
 /* ===== PWA ===== */

@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Nadine Explorer — Petualangan Kata</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;height:100%;overflow:hidden;font-family:"Comic Sans MS","Chalkboard SE",system-ui,sans-serif;background:#87ceeb}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.hud{position:fixed;z-index:5;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.35);font-weight:800}
+#top{top:8px;left:8px;right:8px;display:flex;gap:8px;align-items:flex-start;pointer-events:none}
+.pill{background:rgba(20,40,80,.72);border:3px solid #fff;border-radius:999px;padding:6px 14px;font-size:17px;box-shadow:0 4px 0 rgba(0,0,0,.25)}
+#quest{flex:1;min-width:0;text-align:center;font-size:14px;line-height:1.25}
+#quest b{color:#ffe45e;font-size:17px}
+#slots{position:fixed;top:64px;left:50%;transform:translateX(-50%);z-index:5;display:flex;gap:6px}
+.slot{width:40px;height:46px;background:rgba(255,255,255,.9);border:3px solid #ff9f1a;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:900;color:#e65100;box-shadow:0 4px 0 rgba(0,0,0,.25)}
+.slot.empty{color:#bbb;border-color:#fff;background:rgba(20,40,80,.55)}
+#map{position:fixed;top:118px;right:8px;z-index:5;border:3px solid #fff;border-radius:12px;background:rgba(0,0,0,.25)}
+#joy{position:fixed;left:18px;bottom:22px;width:128px;height:128px;border-radius:50%;background:rgba(255,255,255,.25);border:3px solid rgba(255,255,255,.8);z-index:6;touch-action:none}
+#stick{position:absolute;left:39px;top:39px;width:50px;height:50px;border-radius:50%;background:#ffcf3f;border:3px solid #fff;box-shadow:0 4px 0 rgba(0,0,0,.3)}
+.btn{position:fixed;z-index:6;border:3px solid #fff;border-radius:50%;color:#fff;font-weight:900;box-shadow:0 5px 0 rgba(0,0,0,.3);touch-action:none}
+#jump{right:20px;bottom:26px;width:78px;height:78px;background:#2ec4b6;font-size:15px}
+#talk{right:112px;bottom:96px;width:70px;height:70px;background:#ff5d8f;font-size:26px;display:none}
+#snd{top:64px;left:8px;width:46px;height:46px;background:#4361ee;font-size:20px}
+.modal{position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center;background:rgba(10,20,50,.55);padding:16px}
+.card{background:#fff8e7;border:5px solid #ff9f1a;border-radius:24px;max-width:520px;width:100%;min-width:0;padding:22px;text-align:center;box-shadow:0 10px 0 rgba(0,0,0,.3);max-height:92vh;overflow:auto;overflow-wrap:break-word}
+.card h1{margin:4px 0;color:#e65100;font-size:34px}.card h2{margin:4px 0;color:#1565c0}
+.card p{font-size:18px;color:#333;line-height:1.4}
+.big{font-size:52px;font-weight:900;color:#1565c0;letter-spacing:3px;margin:8px 0}
+.opt{display:block;width:100%;margin:10px 0;padding:15px;font-size:21px;font-weight:900;border-radius:16px;border:3px solid #90caf9;background:#e3f2fd;color:#0d47a1;box-shadow:0 4px 0 #90caf9}
+.opt:active{transform:translateY(3px)}
+.go{background:#43a047;color:#fff;border-color:#2e7d32;box-shadow:0 5px 0 #2e7d32}
+#toast{position:fixed;left:50%;bottom:170px;transform:translateX(-50%);z-index:15;background:rgba(20,40,80,.9);color:#ffe45e;border:3px solid #fff;border-radius:16px;padding:10px 18px;font-size:19px;font-weight:900;display:none;text-align:center;max-width:90vw}
+#arrow{position:fixed;z-index:5;font-size:34px;color:#ffe45e;text-shadow:0 2px 0 #000;pointer-events:none;display:none}
+</style></head><body>
+<canvas id="c"></canvas>
+<div class="hud" id="top">
+ <div class="pill">⭐ <span id="stars">0</span></div>
+ <div class="pill" id="quest">Memuat…</div>
+ <div class="pill">🪙 <span id="coins">0</span></div>
+</div>
+<div id="slots"></div>
+<canvas id="map" width="112" height="84"></canvas>
+<button class="btn" id="snd">🔊</button>
+<div id="joy"><div id="stick"></div></div>
+<button class="btn" id="jump">LOMPAT</button>
+<button class="btn" id="talk">💬</button>
+<div id="arrow">➤</div><div id="toast"></div>
+
+<div class="modal" id="start"><div class="card">
+ <div style="font-size:64px">🧭🗺️✨</div><h1>Nadine Explorer</h1>
+ <h2>Petualangan Kata</h2>
+ <p>Jelajahi <b>Desa, Hutan, Pantai,</b> dan <b>Gunung Kastil</b>!<br>
+ Temui teman bertanda <b style="color:#e65100">!</b>, terima quest,<br>
+ kumpulkan huruf kata bahasa Inggris, pecahkan puzzle,<br>
+ buka area baru dan kumpulkan bintang! ⭐</p>
+ <p>🕹️ Geser joystick untuk berjalan &nbsp;•&nbsp; 💬 untuk bicara</p>
+ <button class="opt go" id="play">▶️ MULAI PETUALANGAN</button>
+ <button class="opt" id="reset" style="font-size:15px;padding:9px">Mulai dari awal (hapus simpanan)</button>
+</div></div>
+
+<div class="modal" id="dialog"><div class="card">
+ <div id="dface" style="font-size:64px">🧑</div><h2 id="dname"></h2><p id="dtext"></p>
+ <div class="big" id="dword"></div><p id="dmean"></p>
+ <button class="opt go" id="dlisten">🔊 Dengarkan kata</button>
+ <button class="opt" id="dok">Siap, aku cari hurufnya! 🚀</button>
+</div></div>
+
+<div class="modal" id="puzzle"><div class="card">
+ <div style="font-size:56px">🧩🎉</div><h2>Hebat! Kata terkumpul!</h2>
+ <div class="big" id="pword"></div>
+ <button class="opt" id="plisten">🔊 Dengarkan pengucapannya</button>
+ <p><b>Apa arti kata ini?</b></p><div id="popts"></div>
+</div></div>
+
+<div class="modal" id="reward"><div class="card">
+ <div style="font-size:72px">🏆⭐🎁</div><h1 id="rtitle">Quest Selesai!</h1><p id="rtext"></p>
+ <button class="opt go" id="rok">Lanjut petualangan! 🗺️</button>
+</div></div>
+
+<script>
+"use strict";
+const cv=document.getElementById('c'),ctx=cv.getContext('2d');
+let W,H,DPR;function rs(){DPR=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;ctx.setTransform(DPR,0,0,DPR,0,0)}addEventListener('resize',rs);rs();
+const WORLD={w:2600,h:1900};
+// zona: desa barat, hutan utara, pantai tenggara, gunung kastil timur laut
+const ZONES=[
+ {name:'🏡 Desa Ceria',x:0,y:650,w:1100,h:1250,col:'#7ec850',col2:'#74bd47'},
+ {name:'🌳 Hutan Ajaib',x:0,y:0,w:1500,h:650,col:'#4e9a3d',col2:'#478f37'},
+ {name:'🏖️ Pantai Biru',x:1100,y:1150,w:1500,h:750,col:'#f2dd9b',col2:'#ecd48d'},
+ {name:'🏔️ Gunung Kastil',x:1500,y:0,w:1100,h:1150,col:'#9aa7b8',col2:'#8f9cae'}];
+const QUESTS=[
+ {npc:'Pak Tani Budi',face:'👨‍🌾',x:420,y:1150,zone:0,word:'APPLE',mean:'apel',emoji:'🍎',say:'Halo Nadine! Apelku hilang di desa. Tolong kumpulkan huruf A-P-P-L-E ya!',reward:'Kamu dapat ⭐ dan gerbang Hutan Ajaib terbuka! 🌳'},
+ {npc:'Ibu Guru Sari',face:'👩‍🏫',x:760,y:1500,zone:0,word:'BOOK',mean:'buku',emoji:'📚',say:'Buku cerita anak-anak tersebar di desa. Cari huruf B-O-O-K!',reward:'Pintar! ⭐ Hutan menunggumu!'},
+ {npc:'Rusa Riri',face:'🦌',x:520,y:330,zone:1,word:'TREE',mean:'pohon',emoji:'🌳',say:'Di Hutan Ajaib ada pohon raksasa. Kumpulkan huruf T-R-E-E!',reward:'Hebat! ⭐ Jalan ke Pantai Biru terbuka! 🏖️'},
+ {npc:'Burung Bibo',face:'🦉',x:1150,y:300,zone:1,word:'BIRD',mean:'burung',emoji:'🐦',say:'Aku kehilangan lagu pagiku. Cari huruf B-I-R-D di hutan!',reward:'Merdu sekali! ⭐ Ke pantai yuk!'},
+ {npc:'Kapten Kiki',face:'🧑‍✈️',x:1600,y:1450,zone:2,word:'FISH',mean:'ikan',emoji:'🐠',say:'Ikan warna-warni berenang di pantai. Kumpulkan F-I-S-H!',reward:'Luar biasa! ⭐ Gerbang Gunung Kastil terbuka! 🏔️'},
+ {npc:'Penyu Tita',face:'🐢',x:2150,y:1600,zone:2,word:'BOAT',mean:'perahu',emoji:'⛵',say:'Perahuku butuh nama baru. Cari huruf B-O-A-T di pantai!',reward:'Berlayar! ⭐ Naik gunung sekarang!'},
+ {npc:'Ksatria Koko',face:'🤴',x:2000,y:760,zone:3,word:'KING',mean:'raja',emoji:'👑',say:'Raja Kastil kehilangan mahkotanya. Kumpulkan K-I-N-G!',reward:'Mulya sekali! ⭐ Satu quest terakhir!'},
+ {npc:'Putri Lala',face:'👸',x:2280,y:330,zone:3,word:'CASTLE',mean:'kastil',emoji:'🏰',say:'Quest terakhir, Nadine Explorer! Kumpulkan C-A-S-T-L-E untuk membuka harta karun!',reward:'🏆 KAMU JUARA NADINE EXPLORER! Semua kata terkumpul!'}];
+const DECOY='XYZQJKVW';
+// dekorasi deterministik
+let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+const trees=[],houses=[],rocks=[],flowers=[],coinsArr=[];
+for(let i=0;i<80;i++){let z=ZONES[i%2];trees.push({x:z.x+60+rnd()*(z.w-120),y:z.y+60+rnd()*(z.h-120),s:.8+rnd()*.7})}
+[[250,900],[650,950],[950,1250],[300,1600],[900,1700]].forEach(p=>houses.push({x:p[0],y:p[1],c:['#ff8a65','#ffd54f','#4fc3f7','#ba68c8','#81c784'][houses.length%5]}));
+for(let i=0;i<46;i++)rocks.push({x:1550+rnd()*980,y:60+rnd()*1020,s:.6+rnd()});
+for(let i=0;i<160;i++)flowers.push({x:rnd()*WORLD.w,y:rnd()*WORLD.h,c:['#ff5d8f','#ffe45e','#fff','#ba68c8'][i%4]});
+for(let i=0;i<36;i++)coinsArr.push({x:80+rnd()*(WORLD.w-160),y:80+rnd()*(WORLD.h-160),got:false});
+const solids=[...houses.map(h=>({x:h.x-55,y:h.y-30,w:110,h:80})),{x:2160,y:120,w:260,h:190}]; // rumah + kastil
+// gerbang area: hutan y=650 (x<1100), pantai x=1100 (y>1150), gunung x=1500 (y<1150)
+let S=JSON.parse(localStorage.getItem('nadineExplorer')||'null')||{q:0,stars:0,coins:0,phase:'talk',got:[]};
+const save=()=>localStorage.setItem('nadineExplorer',JSON.stringify(S));
+const P={x:420,y:1320,vx:0,vy:0,dir:1,walk:0,jump:0,jv:0};
+let letters=[],cam={x:0,y:0},t=0,muted=false,nearNPC=false,zoneNow='';
+const $=id=>document.getElementById(id);
+// audio
+let AC;function beep(f,d=.12,type='sine',v=.16){if(muted)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();let o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,AC.currentTime);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+d);o.connect(g).connect(AC.destination);o.start();o.stop(AC.currentTime+d)}catch(e){}}
+const fanfare=()=>[523,659,784,1047].forEach((f,i)=>setTimeout(()=>beep(f,.22,'triangle',.2),i*130));
+function speak(txt){if(muted)return;try{speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(txt);u.lang='en-US';u.rate=.78;u.pitch=1.1;let v=speechSynthesis.getVoices().find(v=>/^en/i.test(v.lang));if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}}
+if('speechSynthesis'in window)speechSynthesis.getVoices();
+function toast(m,ms=2600){let e=$('toast');e.textContent=m;e.style.display='block';clearTimeout(e._t);e._t=setTimeout(()=>e.style.display='none',ms)}
+function quest(){return QUESTS[Math.min(S.q,QUESTS.length-1)]}
+function spawnLetters(){letters=[];if(S.phase!=='hunt')return;let q=quest(),z=ZONES[q.zone];
+ q.word.split('').forEach((ch,i)=>{if(S.got.includes(i))return;
+  letters.push({ch,idx:i,x:z.x+110+rnd()*(z.w-220),y:z.y+110+rnd()*(z.h-220),real:true})});
+ for(let i=0;i<3;i++)letters.push({ch:DECOY[Math.floor(rnd()*DECOY.length)],x:z.x+110+rnd()*(z.w-220),y:z.y+110+rnd()*(z.h-220),real:false});}
+function hud(){let q=quest();$('stars').textContent=S.stars;$('coins').textContent=S.coins;
+ $('quest').innerHTML=S.q>=QUESTS.length?'🏆 <b>Semua quest selesai!</b><br>Jelajahi dunia bebas!':
+  S.phase==='talk'?`Quest ${S.q+1}/${QUESTS.length}: Temui <b>${q.npc}</b> ${q.face} tanda <b>!</b>`:
+  `Quest ${S.q+1}/${QUESTS.length}: Kumpulkan huruf <b>${q.word}</b> ${q.emoji} (${S.got.length}/${q.word.length})`;
+ let sl=$('slots');sl.innerHTML='';
+ if(S.phase==='hunt'&&S.q<QUESTS.length)q.word.split('').forEach((ch,i)=>{let d=document.createElement('div');d.className='slot'+(S.got.includes(i)?'':' empty');d.textContent=S.got.includes(i)?ch:'?';sl.appendChild(d)});}
+function unlocked(zone){return zone===0||(zone===1&&S.q>=2)||(zone===2&&S.q>=4)||(zone===3&&S.q>=6)}
+function blocked(x,y){ // gerbang
+ if(y<650&&x<1500&&!unlocked(1)&&P.y>=650)return true;
+ if(x>=1100&&y>1150&&!unlocked(2)&&P.x<1100)return true;
+ if(x>=1500&&y<1150&&!unlocked(3)&&P.x<1500)return true;
+ if(x<36||y<36||x>WORLD.w-36||y>WORLD.h-36)return true;
+ if(y>1720&&x>1100)return true; // laut
+ return solids.some(s=>x>s.x&&x<s.x+s.w&&y>s.y&&y<s.y+s.h)}
+// input
+let joy={x:0,y:0},keys={};
+const joyEl=$('joy'),stick=$('stick');let joyId=null;
+function joyMove(e){let r=joyEl.getBoundingClientRect(),dx=e.clientX-(r.left+64),dy=e.clientY-(r.top+64),m=Math.hypot(dx,dy),max=42;
+ if(m>max){dx*=max/m;dy*=max/m}stick.style.left=39+dx+'px';stick.style.top=39+dy+'px';joy.x=dx/max;joy.y=dy/max}
+joyEl.addEventListener('pointerdown',e=>{joyId=e.pointerId;joyEl.setPointerCapture(joyId);joyMove(e)});
+joyEl.addEventListener('pointermove',e=>{if(e.pointerId===joyId)joyMove(e)});
+const joyEnd=()=>{joyId=null;joy.x=joy.y=0;stick.style.left='39px';stick.style.top='39px'};
+joyEl.addEventListener('pointerup',joyEnd);joyEl.addEventListener('pointercancel',joyEnd);
+addEventListener('keydown',e=>keys[e.key.toLowerCase()]=true);addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
+$('jump').addEventListener('pointerdown',()=>{if(P.jump===0){P.jv=-9;beep(660,.15,'square',.08)}});
+$('snd').onclick=()=>{muted=!muted;$('snd').textContent=muted?'🔇':'🔊';if(!muted)beep(880)};
+function openDialog(){let q=quest();$('dface').textContent=q.face;$('dname').textContent=q.npc;
+ $('dtext').textContent=q.say;$('dword').textContent=q.emoji+' '+q.word;$('dmean').innerHTML='Artinya: <b>'+q.mean+'</b>';
+ $('dialog').style.display='flex';beep(784,.15,'triangle')}
+$('dlisten').onclick=()=>speak(quest().word);
+$('dok').onclick=()=>{$('dialog').style.display='none';S.phase='hunt';S.got=[];save();spawnLetters();hud();toast('Cari huruf '+quest().word+'! Ikuti panah emas ⬆️');speak(quest().word)};
+$('talk').onclick=()=>{if(nearNPC&&S.phase==='talk')openDialog()};
+function openPuzzle(){let q=quest();$('pword').textContent=q.emoji+' '+q.word;
+ let opts=[q.mean,...QUESTS.filter(o=>o.mean!==q.mean).sort(()=>rnd()-.5).slice(0,2).map(o=>o.mean)].sort(()=>rnd()-.5);
+ $('popts').innerHTML='';opts.forEach(o=>{let b=document.createElement('button');b.className='opt';b.textContent=o;
+  b.onclick=()=>{if(o===q.mean){$('puzzle').style.display='none';completeQuest()}
+   else{beep(220,.3,'sawtooth',.12);b.style.background='#ffcdd2';toast('Belum tepat, coba lagi ya! 💪')}};$('popts').appendChild(b)});
+ $('puzzle').style.display='flex';fanfare();speak(q.word)}
+$('plisten').onclick=()=>speak(quest().word);
+function completeQuest(){let q=quest();S.stars+=3;S.coins+=20;S.q++;S.phase='talk';S.got=[];save();letters=[];hud();fanfare();confetti();
+ $('rtitle').textContent=S.q>=QUESTS.length?'🏆 JUARA EXPLORER!':'Quest Selesai! ⭐⭐⭐';
+ $('rtext').innerHTML=q.emoji+' <b>'+q.word+'</b> = '+q.mean+'<br>'+q.reward+'<br>+20 🪙';
+ $('reward').style.display='flex';speak(q.word)}
+$('rok').onclick=()=>{$('reward').style.display='none';hud()};
+let conf=[];function confetti(){for(let i=0;i<90;i++)conf.push({x:P.x,y:P.y-60,vx:(rnd()-.5)*9,vy:-rnd()*8-3,c:['#ff5d8f','#ffe45e','#2ec4b6','#4361ee'][i%4],life:70})}
+// gambar blocky
+function block(x,y,w,h,dep,top,side){ctx.fillStyle=side;ctx.fillRect(x,y+h,w,dep);ctx.fillStyle=top;ctx.fillRect(x,y,w,h)}
+function drawChar(x,y,shirt,pants,skin,walk,dir,face){let bob=Math.abs(Math.sin(walk))*3,sw=Math.sin(walk)*10;
+ ctx.fillStyle='rgba(0,0,0,.25)';ctx.beginPath();ctx.ellipse(x,y+34,20,7,0,0,7);ctx.fill();
+ ctx.fillStyle=pants;ctx.fillRect(x-13,y+8-bob,10,24+sw*.4);ctx.fillRect(x+3,y+8-bob,10,24-sw*.4);
+ ctx.fillStyle='#333';ctx.fillRect(x-14,y+30+sw*.4,12,6);ctx.fillRect(x+2,y+30-sw*.4,12,6);
+ ctx.fillStyle=shirt;ctx.fillRect(x-16,y-22-bob,32,32);
+ ctx.fillRect(x-24,y-20-bob-sw*.5,9,26);ctx.fillRect(x+15,y-20-bob+sw*.5,9,26);
+ ctx.fillStyle=skin;ctx.fillRect(x-24,y+4-bob-sw*.5,9,8);ctx.fillRect(x+15,y+4-bob+sw*.5,9,8);
+ ctx.fillRect(x-14,y-50-bob,28,28);ctx.fillStyle='#5d4037';ctx.fillRect(x-14,y-50-bob,28,9);
+ ctx.fillStyle='#222';ctx.fillRect(x-8+dir*2,y-36-bob,5,6);ctx.fillRect(x+4+dir*2,y-36-bob,5,6);
+ ctx.fillRect(x-4+dir*2,y-27-bob,9,3);
+ if(face){ctx.font='26px serif';ctx.textAlign='center';ctx.fillText(face,x,y-58-bob)}}
+function draw(){ctx.clearRect(0,0,W,H);
+ cam.x=Math.max(0,Math.min(WORLD.w-W,P.x-W/2));cam.y=Math.max(0,Math.min(WORLD.h-H,P.y-H/2));
+ if(WORLD.w<W)cam.x=(WORLD.w-W)/2;if(WORLD.h<H)cam.y=(WORLD.h-H)/2;
+ ctx.save();ctx.translate(-cam.x,-cam.y);
+ ZONES.forEach((z,zi)=>{for(let gx=z.x;gx<z.x+z.w;gx+=100)for(let gy=z.y;gy<z.y+z.h;gy+=100){
+   ctx.fillStyle=((gx+gy)/100)%2?z.col:z.col2;ctx.fillRect(gx,gy,100,100)}
+  ctx.font='900 30px system-ui';ctx.textAlign='left';ctx.fillStyle='rgba(255,255,255,.85)';
+  ctx.fillText(z.name+(unlocked(zi)?'':' 🔒'),z.x+24,z.y+44)});
+ // jalan
+ ctx.fillStyle='#d9c08a';ctx.fillRect(380,650,90,1250);ctx.fillRect(0,1120,2600,80);ctx.fillRect(1060,650,80,1250);ctx.fillRect(1460,0,80,1200);
+ // laut pantai
+ let grd=ctx.createLinearGradient(0,1720,0,1900);grd.addColorStop(0,'#4fc3f7');grd.addColorStop(1,'#0277bd');
+ ctx.fillStyle=grd;ctx.fillRect(1100,1720,1500,180);ctx.strokeStyle='rgba(255,255,255,.8)';ctx.lineWidth=4;
+ for(let i=0;i<8;i++){ctx.beginPath();for(let x=1100;x<2600;x+=40)ctx.lineTo(x,1745+i*20+Math.sin(t*.05+x*.02+i)*5);ctx.stroke()}
+ flowers.forEach(f=>{ctx.fillStyle=f.c;ctx.fillRect(f.x,f.y,6,6)});
+ coinsArr.forEach(c=>{if(c.got)return;let b=Math.sin(t*.08+c.x)*4;ctx.font='26px serif';ctx.textAlign='center';ctx.fillText('🪙',c.x,c.y+b)});
+ houses.forEach(h=>{block(h.x-58,h.y-58,116,86,16,'#fff3e0','#d7ccc8');ctx.fillStyle=h.c;
+  ctx.beginPath();ctx.moveTo(h.x-68,h.y-58);ctx.lineTo(h.x,h.y-112);ctx.lineTo(h.x+68,h.y-58);ctx.closePath();ctx.fill();
+  ctx.fillStyle='#6d4c41';ctx.fillRect(h.x-15,h.y-12,30,42);ctx.fillStyle='#b3e5fc';ctx.fillRect(h.x-44,h.y-40,24,24);ctx.fillRect(h.x+20,h.y-40,24,24)});
+ // kastil
+ block(2160,140,260,170,26,'#cfd8dc','#90a4ae');[[2160,90],[2340,90]].forEach(p=>{block(p[0],p[1],80,220,20,'#eceff1','#b0bec5');
+  ctx.fillStyle='#e53935';ctx.beginPath();ctx.moveTo(p[0]-6,p[1]);ctx.lineTo(p[0]+40,p[1]-62);ctx.lineTo(p[0]+86,p[1]);ctx.closePath();ctx.fill()});
+ ctx.fillStyle='#5d4037';ctx.fillRect(2262,238,56,80);ctx.font='44px serif';ctx.textAlign='center';ctx.fillText('🏰',2290,205);
+ rocks.forEach(r=>block(r.x,r.y,44*r.s,32*r.s,12,'#b0bec5','#78909c'));
+ trees.forEach(tr=>{ctx.fillStyle='#6d4c41';ctx.fillRect(tr.x-6*tr.s,tr.y,12*tr.s,34*tr.s);
+  block(tr.x-30*tr.s,tr.y-58*tr.s,60*tr.s,58*tr.s,12*tr.s,'#43a047','#2e7d32')});
+ // gerbang terkunci
+ ctx.font='900 26px system-ui';ctx.textAlign='center';
+ if(!unlocked(1)){ctx.fillStyle='#8d6e63';ctx.fillRect(0,636,1100,26);ctx.fillStyle='#fff';ctx.fillText('🔒 Selesaikan 2 quest Desa untuk membuka Hutan',550,630)}
+ if(!unlocked(2)){ctx.fillStyle='#8d6e63';ctx.fillRect(1086,1150,26,750);ctx.save();ctx.translate(1072,1525);ctx.rotate(-Math.PI/2);ctx.fillStyle='#fff';ctx.fillText('🔒 Selesaikan quest Hutan untuk membuka Pantai',0,0);ctx.restore()}
+ if(!unlocked(3)){ctx.fillStyle='#8d6e63';ctx.fillRect(1486,0,26,1150);ctx.save();ctx.translate(1472,575);ctx.rotate(-Math.PI/2);ctx.fillStyle='#fff';ctx.fillText('🔒 Selesaikan quest Pantai untuk membuka Gunung Kastil',0,0);ctx.restore()}
+ // huruf
+ letters.forEach(L=>{let b=Math.sin(t*.07+L.x)*6;ctx.fillStyle='rgba(0,0,0,.25)';ctx.beginPath();ctx.ellipse(L.x,L.y+24,22,7,0,0,7);ctx.fill();
+  block(L.x-24,L.y-30+b,48,48,10,'#ffe45e','#f9a825');ctx.fillStyle='#e65100';ctx.font='900 34px system-ui';ctx.textAlign='center';ctx.fillText(L.ch,L.x,L.y+8+b)});
+ // NPC quest aktif + selesai
+ QUESTS.forEach((q,i)=>{if(i>S.q)return;let act=i===S.q&&S.phase==='talk';
+  drawChar(q.x,q.y,['#43a047','#7b1fa2','#00897b','#fb8c00','#1565c0','#00838f','#c62828','#ad1457'][i],'#37474f','#ffcc80',act?t*.06:0,1,q.face);
+  if(act){let b=Math.sin(t*.1)*7;ctx.font='900 44px system-ui';ctx.textAlign='center';ctx.fillStyle='#ffea00';
+   ctx.strokeStyle='#e65100';ctx.lineWidth=6;ctx.strokeText('!',q.x,q.y-92+b);ctx.fillText('!',q.x,q.y-92+b)}});
+ drawChar(P.x,P.y-P.jump,'#ff5d8f','#4361ee','#ffcc80',P.walk,P.dir,'🎀');
+ conf.forEach(c=>{ctx.fillStyle=c.c;ctx.fillRect(c.x,c.y,9,9)});
+ ctx.restore();
+ // minimap
+ let m=$('map').getContext('2d');m.clearRect(0,0,112,84);
+ ZONES.forEach((z,i)=>{m.fillStyle=unlocked(i)?z.col:'#666';m.fillRect(z.x/WORLD.w*112,z.y/WORLD.h*84,z.w/WORLD.w*112,z.h/WORLD.h*84)});
+ let tgt=target();if(tgt){m.fillStyle='#ffea00';m.beginPath();m.arc(tgt.x/WORLD.w*112,tgt.y/WORLD.h*84,4+Math.sin(t*.15)*1.5,0,7);m.fill()}
+ m.fillStyle='#ff1744';m.beginPath();m.arc(P.x/WORLD.w*112,P.y/WORLD.h*84,4,0,7);m.fill();
+ // panah penunjuk
+ let ar=$('arrow');if(tgt){let dx=tgt.x-P.x,dy=tgt.y-P.y,d=Math.hypot(dx,dy);
+  if(d>130){ar.style.display='block';ar.style.left=(W/2+dx/d*Math.min(W,H)*.34-17)+'px';ar.style.top=(H/2+dy/d*Math.min(W,H)*.34-17)+'px';
+   ar.style.transform='rotate('+Math.atan2(dy,dx)+'rad)'}else ar.style.display='none'}else ar.style.display='none'}
+function target(){if(S.q>=QUESTS.length)return null;if(S.phase==='talk')return quest();
+ let real=letters.filter(l=>l.real);if(!real.length)return null;
+ return real.sort((a,b)=>Math.hypot(a.x-P.x,a.y-P.y)-Math.hypot(b.x-P.x,b.y-P.y))[0]}
+function step(){t++;
+ let mx=joy.x+((keys.d||keys.arrowright)?1:0)-((keys.a||keys.arrowleft)?1:0);
+ let my=joy.y+((keys.s||keys.arrowdown)?1:0)-((keys.w||keys.arrowup)?1:0);
+ let m=Math.hypot(mx,my);if(m>1){mx/=m;my/=m}
+ let sp=4.4,nx=P.x+mx*sp,ny=P.y+my*sp;
+ if(!blocked(nx,P.y))P.x=nx;else if(mx&&(blocked(nx,P.y)))gateToast(nx,ny);
+ if(!blocked(P.x,ny))P.y=ny;else if(my)gateToast(nx,ny);
+ if(m>.12){P.walk+=.32;if(mx)P.dir=mx>0?1:-1}
+ if(P.jv||P.jump>0){P.jump-=P.jv;P.jv+=.55;if(P.jump<=0){P.jump=0;P.jv=0}}
+ conf=conf.filter(c=>--c.life>0);conf.forEach(c=>{c.x+=c.vx;c.y+=c.vy;c.vy+=.3});
+ coinsArr.forEach(c=>{if(!c.got&&Math.hypot(c.x-P.x,c.y-P.y)<42){c.got=true;S.coins++;save();hud();beep(1320,.12,'triangle',.14);toast('🪙 +1 koin! Total '+S.coins,1200)}});
+ letters.slice().forEach(L=>{if(Math.hypot(L.x-P.x,L.y-P.y)<52){
+  if(L.real){letters.splice(letters.indexOf(L),1);S.got.push(L.idx);save();hud();beep(1047,.18,'triangle',.2);
+   toast('Huruf '+L.ch+' dapat! '+S.got.length+'/'+quest().word.length+' 🎉',1600);speak(L.ch);
+   if(S.got.length>=quest().word.length)setTimeout(openPuzzle,650)}
+  else{letters.splice(letters.indexOf(L),1);beep(300,.2,'square',.1);toast('Itu huruf jebakan '+L.ch+'! Cari huruf '+quest().word+' ya 😄',1800)}}});
+ let q=quest();nearNPC=S.q<QUESTS.length&&S.phase==='talk'&&Math.hypot(q.x-P.x,q.y-P.y)<95;
+ $('talk').style.display=nearNPC?'block':'none';
+ let z=ZONES.find(z=>P.x>=z.x&&P.x<z.x+z.w&&P.y>=z.y&&P.y<z.y+z.h);
+ if(z&&z.name!==zoneNow){zoneNow=z.name;toast('📍 '+z.name,2000)}
+ draw();requestAnimationFrame(step)}
+let gateT=0;function gateToast(x,y){if(t-gateT<180)return;gateT=t;
+ if(y<650&&!unlocked(1))toast('🔒 Hutan terkunci! Selesaikan quest Desa dulu');
+ else if(x>=1100&&y>1150&&!unlocked(2))toast('🔒 Pantai terkunci! Selesaikan quest Hutan dulu');
+ else if(x>=1500&&y<1150&&!unlocked(3))toast('🔒 Gunung Kastil terkunci! Selesaikan quest Pantai dulu')}
+$('play').onclick=()=>{$('start').style.display='none';beep(784,.15,'triangle');hud();
+ toast(S.q>0?'Selamat datang kembali, Nadine Explorer! 🧭':'Temui Pak Tani Budi bertanda ! 🏡',3200)};
+$('reset').onclick=()=>{localStorage.removeItem('nadineExplorer');S={q:0,stars:0,coins:0,phase:'talk',got:[]};coinsArr.forEach(c=>c.got=false);P.x=420;P.y=1320;letters=[];hud();toast('Mulai petualangan baru! 🌈')};
+spawnLetters();hud();$('start').style.display='flex';
+if(location.search.includes('demo')){$('start').style.display='none';S.phase='hunt';S.got=[0];spawnLetters();hud()}
+step();
+</script></body></html>
